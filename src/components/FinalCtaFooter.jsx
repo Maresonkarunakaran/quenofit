@@ -1,0 +1,279 @@
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { QuenofitLogo } from './Navbar';
+import { GradientBackground } from './GradientBackground';
+
+export default function FinalCtaFooter({ preselectedPlan }) {
+  const [formState, setFormState] = useState({
+    gymName: '',
+    ownerName: '',
+    phone: '',
+    branches: '1 Branch',
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formState.gymName.trim() || !formState.ownerName.trim() || !formState.phone.trim()) {
+      return;
+    }
+    setSubmitted(true);
+  };
+
+  return (
+    <>
+      {/* Final CTA Conversion Band */}
+      <section
+        id="demo-form"
+        className="relative overflow-hidden bg-[#0F141A] py-12 sm:py-14 text-white"
+      >
+        <GradientBackground className="pointer-events-none opacity-90" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                Quick Same-Day Setup
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Ready to Make Gym Management Effortless?
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200">
+                Book a quick 15-minute live demo of QUENOFIT. We’ll help import your current
+                member list, set up your plans, and get your front desk running smoothly.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-4 max-w-md border-t border-white/15 pt-6 text-sm">
+                <div>
+                  <p className="text-2xl font-extrabold text-white tabular-nums">100%</p>
+                  <p className="text-xs text-slate-300">Private to Your Gym</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold text-white tabular-nums">&lt; 24h</p>
+                  <p className="text-xs text-slate-300">Guided Onboarding</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Inline Demo Request Form */}
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-6 sm:p-8 shadow-2xl">
+                {submitted ? (
+                  <div className="py-8 text-center animate-fade-up">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#16A34A]/20 text-[#16A34A]">
+                      <CheckCircle2 className="h-7 w-7" />
+                    </div>
+                    <h3 className="mt-4 text-xl font-bold text-white">
+                      Demo Request Received!
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-300">
+                      Thank you,{' '}
+                      <span className="font-semibold text-white">{formState.ownerName}</span>. Our
+                      team at Quenoxa Global Technologies will contact you on{' '}
+                      <span className="font-semibold text-white tabular-nums">
+                        {formState.phone}
+                      </span>{' '}
+                      for <span className="font-semibold text-white">{formState.gymName}</span> (
+                      {formState.branches}).
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormState({
+                          gymName: '',
+                          ownerName: '',
+                          phone: '',
+                          branches: '1 Branch',
+                        });
+                      }}
+                      className="mt-6 rounded-lg border border-slate-600 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+                    >
+                      Submit Another Request
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-white">Request a Free Demo</h3>
+                      {preselectedPlan && (
+                        <span className="rounded bg-[#DC2626] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                          Plan: {preselectedPlan}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="gymName"
+                          className="block text-xs font-semibold text-slate-300 mb-1.5"
+                        >
+                          Gym Name
+                        </label>
+                        <input
+                          id="gymName"
+                          type="text"
+                          required
+                          placeholder="e.g., IronCore Fitness"
+                          value={formState.gymName}
+                          onChange={(e) =>
+                            setFormState((s) => ({ ...s, gymName: e.target.value }))
+                          }
+                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="ownerName"
+                          className="block text-xs font-semibold text-slate-300 mb-1.5"
+                        >
+                          Owner Name
+                        </label>
+                        <input
+                          id="ownerName"
+                          type="text"
+                          required
+                          placeholder="e.g., Vikram Mehta"
+                          value={formState.ownerName}
+                          onChange={(e) =>
+                            setFormState((s) => ({ ...s, ownerName: e.target.value }))
+                          }
+                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="phone"
+                          className="block text-xs font-semibold text-slate-300 mb-1.5"
+                        >
+                          WhatsApp / Phone Number
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          required
+                          placeholder="+91 98XXX XXXXX"
+                          value={formState.phone}
+                          onChange={(e) =>
+                            setFormState((s) => ({ ...s, phone: e.target.value }))
+                          }
+                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="branches"
+                          className="block text-xs font-semibold text-slate-300 mb-1.5"
+                        >
+                          Number of Branches
+                        </label>
+                        <select
+                          id="branches"
+                          value={formState.branches}
+                          onChange={(e) =>
+                            setFormState((s) => ({ ...s, branches: e.target.value }))
+                          }
+                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white focus:border-[#DC2626] focus:outline-none"
+                        >
+                          <option value="1 Branch">1 Branch</option>
+                          <option value="2–5 Branches">2–5 Branches</option>
+                          <option value="6+ Branches">6+ Branches</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#B91C1C]"
+                    >
+                      Request Free Demo
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-800 bg-[#0F141A] py-10 text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <QuenofitLogo dark />
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+                Complete gym management software by{' '}
+                <span className="font-semibold text-white">Quenoxa Global Technologies</span>. Built
+                for independent gyms, fitness studios, and multi-branch gym chains.
+              </p>
+            </div>
+
+            <div className="md:col-span-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h4>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a href="#features" className="hover:text-white transition-colors">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="#who-uses-it" className="hover:text-white transition-colors">
+                    Who Uses It
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="hover:text-white transition-colors">
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="hover:text-white transition-colors">
+                    Pricing
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="hover:text-white transition-colors">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-4">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+                Contact Quenoxa Global Technologies
+              </h4>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 text-[#DC2626]" />
+                  <span>sales@quenoxaglobal.com</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 text-[#DC2626]" />
+                  <span className="tabular-nums">+91 80 4123 9876</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+                  <span>Bengaluru, Karnataka, India</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+            <p>© {new Date().getFullYear()} Quenoxa Global Technologies. All rights reserved.</p>
+            <p>QUENOFIT — Complete Gym Management Software</p>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

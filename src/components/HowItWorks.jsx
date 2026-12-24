@@ -1,0 +1,63 @@
+const STEPS = [
+  {
+    step: '01',
+    title: 'Set Up Your Gym',
+    description:
+      'Add your branch details, front-desk staff, trainers, and custom membership plans in minutes.',
+  },
+  {
+    step: '02',
+    title: 'Add Your Members',
+    description:
+      'Register new or existing members, assign their plans, and collect opening fees easily.',
+  },
+  {
+    step: '03',
+    title: 'Run Smoothly Every Day',
+    description:
+      'Scan QR codes at entry, record fees effortlessly, and track growth right from your phone or laptop.',
+  },
+];
+
+export default function HowItWorks() {
+  return (
+    <section id="how-it-works" className="border-b border-[#E2E8F0] bg-white py-10 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#DC2626]">
+            How It Works
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold text-[#0F141A] sm:text-4xl">
+            Get Started in 3 Simple Steps
+          </h2>
+          <p className="mt-3 text-base text-[#64748B]">
+            No complicated setup or special machines needed. Your front desk can start using
+            QUENOFIT the very same day.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-5 md:grid-cols-3">
+          {STEPS.map((item) => (
+            <div
+              key={item.step}
+              className="relative flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-all hover:border-[#64748B]/60"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F141A] text-sm font-extrabold text-white tabular-nums">
+                    {item.step}
+                  </span>
+                  <span className="h-1.5 w-12 rounded-full bg-[#DC2626]/20 overflow-hidden">
+                    <span className="block h-full w-1/2 bg-[#DC2626]" />
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-[#0F141A]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
