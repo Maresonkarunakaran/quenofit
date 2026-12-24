@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CreditCard,
@@ -49,30 +49,51 @@ export function QuenofitLogo({ dark = false }) {
 
 export default function Navbar({ onBookDemo, onLoginClick }) {
   const [activeTab, setActiveTab] = useState('Features');
+  const clickLockRef = useRef(false);
+  const lockTimerRef = useRef(null);
+
+  const handleTabChange = useCallback((name) => {
+    setActiveTab(name);
+    clickLockRef.current = true;
+    if (lockTimerRef.current) {
+      window.clearTimeout(lockTimerRef.current);
+    }
+    lockTimerRef.current = window.setTimeout(() => {
+      clickLockRef.current = false;
+    }, 750);
+  }, []);
 
   useEffect(() => {
-    const sectionEntries = QUENOFIT_NAV_ITEMS.map((item) => ({
-      name: item.name,
-      el: document.querySelector(item.url),
-    })).filter((entry) => entry.el !== null);
-
-    if (sectionEntries.length === 0) return undefined;
-
     const handleScroll = () => {
-      const scrollOffset = window.scrollY + 180;
-      let current = QUENOFIT_NAV_ITEMS[0].name;
+      if (clickLockRef.current) return;
 
-      for (const entry of sectionEntries) {
-        if (entry.el && entry.el.offsetTop <= scrollOffset) {
+      const sections = QUENOFIT_NAV_ITEMS.map((item) => ({
+        name: item.name,
+        el: document.querySelector(item.url),
+      })).filter((entry) => entry.el !== null);
+
+      if (sections.length === 0) return;
+
+      // Use getBoundingClientRect().top so transformed ancestors never skew offsetTop
+      let current = QUENOFIT_NAV_ITEMS[0].name;
+      for (const entry of sections) {
+        const rect = entry.el.getBoundingClientRect();
+        if (rect.top <= 180) {
           current = entry.name;
         }
       }
-      setActiveTab(current);
+
+      setActiveTab((prev) => (prev === current ? prev : current));
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (lockTimerRef.current) {
+        window.clearTimeout(lockTimerRef.current);
+      }
+    };
   }, []);
 
   return (
@@ -82,12 +103,13 @@ export default function Navbar({ onBookDemo, onLoginClick }) {
           {/* Left: QUENOFIT Brand Mark */}
           <QuenofitLogo />
 
-          {/* Center: Desktop Tubelight Pill */}
+          {/* Center: Desktop Dumbbell Navbar Pill */}
           <div className="hidden md:block">
             <TubelightNavbar
               items={QUENOFIT_NAV_ITEMS}
               activeTab={activeTab}
-              onTabChange={setActiveTab}
+              onTabChange={handleTabChange}
+              layoutId="dumbbell-desktop"
             />
           </div>
 
@@ -112,12 +134,13 @@ export default function Navbar({ onBookDemo, onLoginClick }) {
         </div>
       </header>
 
-      {/* Mobile Bottom Floating Tubelight Dock (outside header backdrop-filter so fixed anchors to viewport) */}
+      {/* Mobile Bottom Floating Dumbbell Dock */}
       <div className="md:hidden">
         <TubelightNavbar
           items={QUENOFIT_NAV_ITEMS}
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={handleTabChange}
+          layoutId="dumbbell-mobile"
         />
       </div>
     </>

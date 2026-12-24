@@ -12,6 +12,7 @@ export interface TubelightNavbarProps {
   items: NavItem[];
   activeTab?: string;
   onTabChange?: (name: string) => void;
+  layoutId?: string;
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export function TubelightNavbar({
   items,
   activeTab: controlledActiveTab,
   onTabChange,
+  layoutId = 'dumbbell-nav',
   className = '',
 }: TubelightNavbarProps) {
   const [internalActiveTab, setInternalActiveTab] = useState<string>(items[0]?.name ?? '');
@@ -67,13 +69,13 @@ export function TubelightNavbar({
 
               {isActive && (
                 <motion.div
-                  layoutId="tubelight"
+                  layoutId={layoutId}
                   className="absolute inset-0 -z-0 rounded-full bg-[#DC2626]/10"
                   initial={false}
                   transition={{
                     type: 'spring',
-                    stiffness: 320,
-                    damping: 30,
+                    stiffness: 350,
+                    damping: 32,
                   }}
                 >
                   {/* Sliding Dumbbell Indicator above Active Tab */}
