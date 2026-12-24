@@ -190,7 +190,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
 
                     <button
                       type="submit"
-                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#B91C1C]"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#B91C1C]"
                     >
                       Request Free Demo
                       <ArrowRight className="h-4 w-4" />

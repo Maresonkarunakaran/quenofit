@@ -84,7 +84,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="mt-7 divide-y divide-[#E2E8F0] rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] overflow-hidden">
+        <div className="mt-7 divide-y divide-[#E2E8F0] rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] shadow-[0_12px_36px_rgba(15,20,26,0.05)] overflow-hidden">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

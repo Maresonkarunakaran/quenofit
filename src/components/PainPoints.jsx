@@ -44,13 +44,13 @@ export default function PainPoints() {
           </p>
         </div>
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PAIN_POINTS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="group flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition-all hover:border-[#64748B]/60 hover:shadow-md"
+                className="group flex flex-col justify-between rounded-3xl border border-[#E2E8F0]/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,20,26,0.04)] transition-all hover:border-[#64748B]/50 hover:shadow-[0_14px_34px_rgba(15,20,26,0.07)]"
               >
                 <div>
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2]">

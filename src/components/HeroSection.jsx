@@ -27,71 +27,72 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white bg-arch-grid">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Copy Column */}
-          <div className="min-w-0 lg:col-span-6 animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#1E293B]">
-              <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-              Complete Gym Management Software
-            </div>
-
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#0F141A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-              Run Your Entire Gym From{' '}
-              <span className="text-[#DC2626]">One Simple Screen.</span>
-            </h1>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
-              Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
-              trainers, and enquiries across one or multiple branches.
-            </p>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={onBookDemo}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
-              >
-                Book a Free Demo
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleHowItWorks}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F141A] shadow-sm transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
-              >
-                See How It Works
-              </button>
-            </div>
-
-            {/* Subtle Trust Note */}
-            <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
-              <span>No card required • Quick setup</span>
-            </p>
-          </div>
-
-          {/* Right Interactive Gym Owner Dashboard Mockup */}
-          <div className="min-w-0 lg:col-span-6 relative">
-            <div className="mb-3 flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5">
-              <img
-                src="/images/hero-gym-floor.jpg"
-                alt="Modern gym floor managed with QUENOFIT"
-                className="h-14 w-20 sm:w-24 shrink-0 rounded-lg object-cover"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-[#0F141A] leading-snug">
-                  Built for Independent Gyms, Studios &amp; Multi-Branch Chains
-                </p>
-                <p className="mt-0.5 text-[11px] text-[#64748B] leading-snug">
-                  Switch branches below to see live members, collections &amp; dues
-                </p>
+    <section className="bg-[#F8FAFC]">
+      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white bg-arch-grid shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy Column */}
+            <div className="min-w-0 lg:col-span-6 animate-fade-up">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                Complete Gym Management Software
               </div>
+
+              <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+                Run Your Entire Gym From{' '}
+                <span className="text-[#DC2626]">One Simple Screen.</span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
+                Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
+                trainers, and enquiries across one or multiple branches.
+              </p>
+
+              {/* Primary & Secondary Pill CTAs */}
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={onBookDemo}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DC2626] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(220,38,38,0.24)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+                >
+                  Book a Free Demo
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleHowItWorks}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F141A] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E293B]"
+                >
+                  See How It Works
+                </button>
+              </div>
+
+              {/* Subtle Trust Note */}
+              <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
+                <span>No card required • Quick setup</span>
+              </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-slate-900/5 overflow-hidden">
+            {/* Right Interactive Gym Owner Dashboard Mockup */}
+            <div className="min-w-0 lg:col-span-6 relative">
+              <div className="mb-3 flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 shadow-sm">
+                <img
+                  src="/images/hero-gym-floor.jpg"
+                  alt="Modern gym floor managed with QUENOFIT"
+                  className="h-14 w-20 sm:w-24 shrink-0 rounded-xl object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold text-[#0F141A] leading-snug">
+                    Built for Independent Gyms, Studios &amp; Multi-Branch Chains
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#64748B] leading-snug">
+                    Switch branches below to see live members, collections &amp; dues
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-white shadow-[0_20px_50px_rgba(15,20,26,0.08)] overflow-hidden">
               {/* Mockup Window Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#0F141A] px-4 py-3 text-white">
                 <div className="flex items-center gap-2.5">
@@ -257,6 +258,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

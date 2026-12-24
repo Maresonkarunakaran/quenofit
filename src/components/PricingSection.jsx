@@ -69,10 +69,10 @@ export default function PricingSection({ onSelectPlan }) {
             return (
               <div
                 key={tier.id}
-                className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 transition-all ${
+                className={`relative flex flex-col justify-between rounded-3xl p-7 transition-all ${
                   isPopular
-                    ? 'border-2 border-[#DC2626] bg-white shadow-xl shadow-red-900/5'
-                    : 'border border-[#E2E8F0] bg-white shadow-sm'
+                    ? 'border-2 border-[#DC2626] bg-white shadow-[0_18px_48px_rgba(220,38,38,0.1)]'
+                    : 'border border-[#E2E8F0]/80 bg-white shadow-[0_10px_32px_rgba(15,20,26,0.05)]'
                 }`}
               >
                 {isPopular && (
@@ -131,10 +131,10 @@ export default function PricingSection({ onSelectPlan }) {
                 <button
                   type="button"
                   onClick={() => onSelectPlan(tier.name)}
-                  className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all ${
+                  className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold transition-all ${
                     isPopular
                       ? 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm'
-                      : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F141A] hover:border-[#0F141A] hover:bg-white'
+                      : 'bg-[#0F141A] text-white hover:bg-[#1E293B] shadow-sm'
                   }`}
                 >
                   {tier.cta}

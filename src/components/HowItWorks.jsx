@@ -40,7 +40,7 @@ export default function HowItWorks() {
           {STEPS.map((item) => (
             <div
               key={item.step}
-              className="relative flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-all hover:border-[#64748B]/60"
+              className="relative flex flex-col justify-between rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-7 shadow-[0_8px_28px_rgba(15,20,26,0.04)] transition-all hover:border-[#64748B]/50"
             >
               <div>
                 <div className="flex items-center justify-between">

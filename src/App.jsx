@@ -3,6 +3,7 @@ import { X, ShieldCheck } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import PainPoints from './components/PainPoints';
+import ImpactStats from './components/ImpactStats';
 import FeaturesBento from './components/FeaturesBento';
 import RoleSwitcher from './components/RoleSwitcher';
 import HowItWorks from './components/HowItWorks';
@@ -112,6 +113,12 @@ export default function App() {
             />
             <Reveal>
               <PainPoints />
+            </Reveal>
+            <Reveal>
+              <ImpactStats
+                onBookDemo={() => scrollToDemo()}
+                onSeePricing={() => navigate('/pricing')}
+              />
             </Reveal>
           </div>
         );

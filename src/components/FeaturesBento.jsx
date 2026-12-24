@@ -61,7 +61,7 @@ export default function FeaturesBento() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
                 <div className="grid gap-4 sm:grid-cols-2">
                   {/* Member Profile Card */}
                   <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
@@ -135,7 +135,7 @@ export default function FeaturesBento() {
           {/* Category 2: Safe QR & PIN Attendance (Image Left, Text Right) */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#0F141A] p-4 sm:p-6 text-white shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-5 sm:p-7 text-white shadow-[0_14px_38px_rgba(15,20,26,0.12)]">
                 <div className="grid gap-4 sm:grid-cols-12 items-center">
                   <div className="sm:col-span-6 overflow-hidden rounded-xl border border-slate-800">
                     <img
@@ -236,7 +236,7 @@ export default function FeaturesBento() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm space-y-3">
                     <p className="text-xs font-bold text-[#0F141A]">Monthly Fee Summary</p>
@@ -294,7 +294,7 @@ export default function FeaturesBento() {
           {/* Category 4: Enquiry & Walk-In Follow-Up (UI Mockup Left, Text Right) */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
                 <p className="text-xs font-bold text-[#0F141A] mb-3">
                   Walk-In &amp; Enquiry Follow-Up Board
                 </p>
@@ -402,7 +402,7 @@ export default function FeaturesBento() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
                 <div className="grid gap-4 sm:grid-cols-12 items-center">
                   <img
                     src="/images/trainer-coaching.jpg"
@@ -437,7 +437,7 @@ export default function FeaturesBento() {
           {/* Category 6: Multi-Branch Control & Clear Reports (Visual Left, Text Right) */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3">
                   <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F141A]">
                     <Building2 className="h-4 w-4 text-[#DC2626]" />

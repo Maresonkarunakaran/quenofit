@@ -87,14 +87,14 @@ export default function Navbar({ currentPath, onNavigate, onBookDemo, onLoginCli
             <button
               type="button"
               onClick={onLoginClick}
-              className="hidden sm:inline-flex h-10 items-center rounded-lg border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F141A] transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
+              className="hidden sm:inline-flex h-10 items-center rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F141A] transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
             >
               Login
             </button>
             <button
               type="button"
               onClick={onBookDemo}
-              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C]"
             >
               <span>Book Free Demo</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
