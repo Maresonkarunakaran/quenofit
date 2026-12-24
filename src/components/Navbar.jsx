@@ -1,26 +1,33 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CreditCard,
   HelpCircle,
+  Home,
   ListChecks,
   Sparkles,
   Users,
 } from 'lucide-react';
 import { TubelightNavbar } from './ui/tubelight-navbar';
 
-const QUENOFIT_NAV_ITEMS = [
-  { name: 'Features', url: '#features', icon: Sparkles },
-  { name: 'Who Uses It', url: '#who-uses-it', icon: Users },
-  { name: 'How It Works', url: '#how-it-works', icon: ListChecks },
-  { name: 'Pricing', url: '#pricing', icon: CreditCard },
-  { name: 'FAQ', url: '#faq', icon: HelpCircle },
+export const QUENOFIT_NAV_ITEMS = [
+  { name: 'Home', url: '/', icon: Home },
+  { name: 'Features', url: '/features', icon: Sparkles },
+  { name: 'Who Uses It', url: '/who-uses-it', icon: Users },
+  { name: 'How It Works', url: '/how-it-works', icon: ListChecks },
+  { name: 'Pricing', url: '/pricing', icon: CreditCard },
+  { name: 'FAQ', url: '/faq', icon: HelpCircle },
 ];
 
-export function QuenofitLogo({ dark = false }) {
+export function QuenofitLogo({ dark = false, onNavigate }) {
   return (
     <a
-      href="#"
+      href="/"
+      onClick={(e) => {
+        if (onNavigate) {
+          e.preventDefault();
+          onNavigate('/');
+        }
+      }}
       className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
       <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F141A] border border-[#1E293B] shadow-sm">
@@ -47,68 +54,27 @@ export function QuenofitLogo({ dark = false }) {
   );
 }
 
-export default function Navbar({ onBookDemo, onLoginClick }) {
-  const [activeTab, setActiveTab] = useState('Features');
-  const clickLockRef = useRef(false);
-  const lockTimerRef = useRef(null);
+export default function Navbar({ currentPath, onNavigate, onBookDemo, onLoginClick }) {
+  const activeItem =
+    QUENOFIT_NAV_ITEMS.find((item) => item.url === currentPath) || QUENOFIT_NAV_ITEMS[0];
 
-  const handleTabChange = useCallback((name) => {
-    setActiveTab(name);
-    clickLockRef.current = true;
-    if (lockTimerRef.current) {
-      window.clearTimeout(lockTimerRef.current);
-    }
-    lockTimerRef.current = window.setTimeout(() => {
-      clickLockRef.current = false;
-    }, 750);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (clickLockRef.current) return;
-
-      const sections = QUENOFIT_NAV_ITEMS.map((item) => ({
-        name: item.name,
-        el: document.querySelector(item.url),
-      })).filter((entry) => entry.el !== null);
-
-      if (sections.length === 0) return;
-
-      // Use getBoundingClientRect().top so transformed ancestors never skew offsetTop
-      let current = QUENOFIT_NAV_ITEMS[0].name;
-      for (const entry of sections) {
-        const rect = entry.el.getBoundingClientRect();
-        if (rect.top <= 180) {
-          current = entry.name;
-        }
-      }
-
-      setActiveTab((prev) => (prev === current ? prev : current));
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (lockTimerRef.current) {
-        window.clearTimeout(lockTimerRef.current);
-      }
-    };
-  }, []);
+  const handleNavItem = (item) => {
+    onNavigate(item.url);
+  };
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: QUENOFIT Brand Mark */}
-          <QuenofitLogo />
+          <QuenofitLogo onNavigate={onNavigate} />
 
           {/* Center: Desktop Dumbbell Navbar Pill */}
           <div className="hidden md:block">
             <TubelightNavbar
               items={QUENOFIT_NAV_ITEMS}
-              activeTab={activeTab}
-              onTabChange={handleTabChange}
+              activeTab={activeItem.name}
+              onNavigate={handleNavItem}
               layoutId="dumbbell-desktop"
             />
           </div>
@@ -138,8 +104,8 @@ export default function Navbar({ onBookDemo, onLoginClick }) {
       <div className="md:hidden">
         <TubelightNavbar
           items={QUENOFIT_NAV_ITEMS}
-          activeTab={activeTab}
-          onTabChange={handleTabChange}
+          activeTab={activeItem.name}
+          onNavigate={handleNavItem}
           layoutId="dumbbell-mobile"
         />
       </div>

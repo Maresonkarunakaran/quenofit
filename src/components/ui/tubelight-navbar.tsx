@@ -12,6 +12,7 @@ export interface TubelightNavbarProps {
   items: NavItem[];
   activeTab?: string;
   onTabChange?: (name: string) => void;
+  onNavigate?: (item: NavItem) => void;
   layoutId?: string;
   className?: string;
 }
@@ -20,6 +21,7 @@ export function TubelightNavbar({
   items,
   activeTab: controlledActiveTab,
   onTabChange,
+  onNavigate,
   layoutId = 'dumbbell-nav',
   className = '',
 }: TubelightNavbarProps) {
@@ -32,7 +34,11 @@ export function TubelightNavbar({
     }
   }, [controlledActiveTab]);
 
-  const handleSelect = (item: NavItem) => {
+  const handleSelect = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(item);
+    }
     if (controlledActiveTab === undefined) {
       setInternalActiveTab(item.name);
     }
@@ -53,7 +59,7 @@ export function TubelightNavbar({
             <a
               key={item.name}
               href={item.url}
-              onClick={() => handleSelect(item)}
+              onClick={(e) => handleSelect(e, item)}
               aria-current={isActive ? 'page' : undefined}
               aria-label={item.name}
               className={`relative cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] sm:px-4 sm:text-sm ${

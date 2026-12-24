@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { QuenofitLogo } from './Navbar';
 import { GradientBackground } from './GradientBackground';
 
-export default function FinalCtaFooter({ preselectedPlan }) {
+export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
   const [formState, setFormState] = useState({
     gymName: '',
     ownerName: '',
@@ -208,7 +208,7 @@ export default function FinalCtaFooter({ preselectedPlan }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
-              <QuenofitLogo dark />
+              <QuenofitLogo dark onNavigate={onNavigate} />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
                 Complete gym management software by{' '}
                 <span className="font-semibold text-white">Quenoxa Global Technologies</span>. Built
@@ -219,31 +219,29 @@ export default function FinalCtaFooter({ preselectedPlan }) {
             <div className="md:col-span-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h4>
               <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a href="#features" className="hover:text-white transition-colors">
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a href="#who-uses-it" className="hover:text-white transition-colors">
-                    Who Uses It
-                  </a>
-                </li>
-                <li>
-                  <a href="#how-it-works" className="hover:text-white transition-colors">
-                    How It Works
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="hover:text-white transition-colors">
-                    Pricing
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-white transition-colors">
-                    FAQ
-                  </a>
-                </li>
+                {[
+                  { label: 'Home', url: '/' },
+                  { label: 'Features', url: '/features' },
+                  { label: 'Who Uses It', url: '/who-uses-it' },
+                  { label: 'How It Works', url: '/how-it-works' },
+                  { label: 'Pricing', url: '/pricing' },
+                  { label: 'FAQ', url: '/faq' },
+                ].map((link) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(link.url);
+                        }
+                      }}
+                      className="hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 

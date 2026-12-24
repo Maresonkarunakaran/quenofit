@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { X, ShieldCheck } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -7,13 +7,48 @@ import FeaturesBento from './components/FeaturesBento';
 import RoleSwitcher from './components/RoleSwitcher';
 import HowItWorks from './components/HowItWorks';
 import PricingSection from './components/PricingSection';
-import SecurityAndFaq from './components/SecurityAndFaq';
+import { FaqSection, PrivacyPromise } from './components/SecurityAndFaq';
 import FinalCtaFooter from './components/FinalCtaFooter';
 import { Reveal } from './components/ui/reveal';
 
+const VALID_ROUTES = new Set([
+  '/',
+  '/features',
+  '/who-uses-it',
+  '/how-it-works',
+  '/pricing',
+  '/faq',
+]);
+
+function normalizePath(path) {
+  if (!path) return '/';
+  const cleaned = path.replace(/\/+$/, '') || '/';
+  return VALID_ROUTES.has(cleaned) ? cleaned : '/';
+}
+
 export default function App() {
+  const [currentPath, setCurrentPath] = useState(() =>
+    normalizePath(typeof window !== 'undefined' ? window.location.pathname : '/')
+  );
   const [preselectedPlan, setPreselectedPlan] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigate = useCallback((path) => {
+    const next = normalizePath(path);
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, '', next);
+    }
+    setCurrentPath(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const scrollToDemo = (planName = null) => {
     if (planName) {
@@ -25,35 +60,76 @@ export default function App() {
     }
   };
 
+  const renderPageContent = () => {
+    switch (currentPath) {
+      case '/features':
+        return (
+          <Reveal key="features">
+            <FeaturesBento />
+          </Reveal>
+        );
+      case '/who-uses-it':
+        return (
+          <div key="who-uses-it">
+            <Reveal>
+              <RoleSwitcher />
+            </Reveal>
+            <Reveal>
+              <PrivacyPromise />
+            </Reveal>
+          </div>
+        );
+      case '/how-it-works':
+        return (
+          <Reveal key="how-it-works">
+            <HowItWorks />
+          </Reveal>
+        );
+      case '/pricing':
+        return (
+          <Reveal key="pricing">
+            <PricingSection onSelectPlan={(plan) => scrollToDemo(plan)} />
+          </Reveal>
+        );
+      case '/faq':
+        return (
+          <div key="faq">
+            <Reveal>
+              <FaqSection />
+            </Reveal>
+            <Reveal>
+              <PrivacyPromise />
+            </Reveal>
+          </div>
+        );
+      case '/':
+      default:
+        return (
+          <div key="home">
+            <HeroSection
+              onBookDemo={() => scrollToDemo()}
+              onSeeHowItWorks={() => navigate('/how-it-works')}
+            />
+            <Reveal>
+              <PainPoints />
+            </Reveal>
+          </div>
+        );
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F141A]">
       <Navbar
+        currentPath={currentPath}
+        onNavigate={navigate}
         onBookDemo={() => scrollToDemo()}
         onLoginClick={() => setShowLoginModal(true)}
       />
 
-      <main className="flex-1">
-        <HeroSection onBookDemo={() => scrollToDemo()} />
-        <Reveal>
-          <PainPoints />
-        </Reveal>
-        <Reveal>
-          <FeaturesBento />
-        </Reveal>
-        <Reveal>
-          <RoleSwitcher />
-        </Reveal>
-        <Reveal>
-          <HowItWorks />
-        </Reveal>
-        <Reveal>
-          <PricingSection onSelectPlan={(plan) => scrollToDemo(plan)} />
-        </Reveal>
-        <Reveal>
-          <SecurityAndFaq />
-        </Reveal>
-        <FinalCtaFooter preselectedPlan={preselectedPlan} />
-      </main>
+      <main className="flex-1">{renderPageContent()}</main>
+
+      <FinalCtaFooter preselectedPlan={preselectedPlan} onNavigate={navigate} />
 
       {/* Gym Login Modal */}
       {showLoginModal && (

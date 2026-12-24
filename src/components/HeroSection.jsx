@@ -13,11 +13,15 @@ import {
 } from 'lucide-react';
 import { BRANCH_DASHBOARD_DATA } from '../data/quenofitData';
 
-export default function HeroSection({ onBookDemo }) {
+export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
 
-  const scrollToHowItWorks = () => {
+  const handleHowItWorks = () => {
+    if (onSeeHowItWorks) {
+      onSeeHowItWorks();
+      return;
+    }
     const el = document.getElementById('how-it-works');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -55,7 +59,7 @@ export default function HeroSection({ onBookDemo }) {
               </button>
               <button
                 type="button"
-                onClick={scrollToHowItWorks}
+                onClick={handleHowItWorks}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F141A] shadow-sm transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
               >
                 See How It Works
