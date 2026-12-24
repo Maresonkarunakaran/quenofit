@@ -30,10 +30,13 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
       }}
       className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F141A] border border-[#1E293B] shadow-sm">
-        <span className="h-3.5 w-3.5 rounded-sm bg-[#DC2626] rotate-45 transition-transform duration-200 group-hover:rotate-90" />
-        <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#DC2626] ring-2 ring-white" />
-      </span>
+      <img
+        src="/images/quenofit-logo.jpg"
+        alt="QUENOFIT logo"
+        className={`h-10 w-10 rounded-xl object-contain bg-white p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105 ${
+          dark ? 'border border-slate-700' : 'border border-[#E2E8F0]'
+        }`}
+      />
       <div className="flex flex-col leading-none">
         <span
           className={`text-lg font-extrabold tracking-[-0.02em] ${
