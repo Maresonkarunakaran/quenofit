@@ -9,6 +9,7 @@ import HowItWorks from './components/HowItWorks';
 import PricingSection from './components/PricingSection';
 import SecurityAndFaq from './components/SecurityAndFaq';
 import FinalCtaFooter from './components/FinalCtaFooter';
+import { Reveal } from './components/ui/reveal';
 
 export default function App() {
   const [preselectedPlan, setPreselectedPlan] = useState(null);
@@ -33,12 +34,24 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection onBookDemo={() => scrollToDemo()} />
-        <PainPoints />
-        <FeaturesBento />
-        <RoleSwitcher />
-        <HowItWorks />
-        <PricingSection onSelectPlan={(plan) => scrollToDemo(plan)} />
-        <SecurityAndFaq />
+        <Reveal>
+          <PainPoints />
+        </Reveal>
+        <Reveal>
+          <FeaturesBento />
+        </Reveal>
+        <Reveal>
+          <RoleSwitcher />
+        </Reveal>
+        <Reveal>
+          <HowItWorks />
+        </Reveal>
+        <Reveal>
+          <PricingSection onSelectPlan={(plan) => scrollToDemo(plan)} />
+        </Reveal>
+        <Reveal>
+          <SecurityAndFaq />
+        </Reveal>
         <FinalCtaFooter preselectedPlan={preselectedPlan} />
       </main>
 

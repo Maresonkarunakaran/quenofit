@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronDown,
   QrCode,
-  ShieldCheck,
   TrendingUp,
   Users,
   AlertCircle,
@@ -13,7 +12,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { BRANCH_DASHBOARD_DATA } from '../data/quenofitData';
-import { GradientBackground } from './GradientBackground';
 
 export default function HeroSection({ onBookDemo }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
@@ -25,30 +23,28 @@ export default function HeroSection({ onBookDemo }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-800 bg-[#0F141A] text-white">
-      <GradientBackground className="pointer-events-none" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12 lg:px-8 lg:pt-28 lg:pb-14">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white bg-arch-grid">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
           <div className="min-w-0 lg:col-span-6 animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#1E293B]">
               <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
               Complete Gym Management Software
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#0F141A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
               Run Your Entire Gym From{' '}
-              <span className="text-red-400">One Simple Screen.</span>
+              <span className="text-[#DC2626]">One Simple Screen.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Say goodbye to paper registers and messy Excel sheets. Manage members, fees,
-              attendance, trainers, and new enquiries across one or multiple branches—all in one
-              place.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
+              Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
+              trainers, and enquiries across one or multiple branches.
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={onBookDemo}
@@ -60,32 +56,22 @@ export default function HeroSection({ onBookDemo }) {
               <button
                 type="button"
                 onClick={scrollToHowItWorks}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F141A] shadow-sm transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
               >
                 See How It Works
               </button>
             </div>
 
-            {/* Trust Micro-Badges */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs font-medium text-slate-200">
-              <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                Works on Phone &amp; Laptop
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <QrCode className="h-4 w-4 text-red-400" />
-                Safe QR &amp; PIN Check-In
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                Your Gym Data Stays Private
-              </span>
-            </div>
+            {/* Subtle Trust Note */}
+            <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
+              <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
+              <span>No card required • Quick setup</span>
+            </p>
           </div>
 
-          {/* Right Interactive Dashboard Mockup Column */}
+          {/* Right Interactive Gym Owner Dashboard Mockup */}
           <div className="min-w-0 lg:col-span-6 relative">
-            <div className="mb-3 flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white p-2.5 shadow-sm">
+            <div className="mb-3 flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5">
               <img
                 src="/images/hero-gym-floor.jpg"
                 alt="Modern gym floor managed with QUENOFIT"
@@ -101,7 +87,7 @@ export default function HeroSection({ onBookDemo }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-slate-900/10 overflow-hidden">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-slate-900/5 overflow-hidden">
               {/* Mockup Window Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#0F141A] px-4 py-3 text-white">
                 <div className="flex items-center gap-2.5">
@@ -111,7 +97,7 @@ export default function HeroSection({ onBookDemo }) {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
                   </div>
                   <span className="ml-1 text-xs font-semibold tracking-wide text-slate-200">
-                    Gym Owner Screen
+                    Gym Owner Dashboard
                   </span>
                 </div>
 
@@ -150,7 +136,7 @@ export default function HeroSection({ onBookDemo }) {
 
                   <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
                     <div className="flex items-center justify-between text-[11px] font-medium text-[#64748B]">
-                      <span>Active Members</span>
+                      <span>Active</span>
                       <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
                     </div>
                     <p className="mt-1.5 text-xl font-bold text-[#16A34A] tabular-nums">

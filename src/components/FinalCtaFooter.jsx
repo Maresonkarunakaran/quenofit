@@ -204,7 +204,7 @@ export default function FinalCtaFooter({ preselectedPlan }) {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-[#0F141A] py-10 text-slate-300">
+      <footer className="border-t border-slate-800 bg-[#0F141A] pt-10 pb-24 md:pb-10 text-slate-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
