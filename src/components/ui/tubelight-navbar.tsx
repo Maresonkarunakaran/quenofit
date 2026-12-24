@@ -76,11 +76,27 @@ export function TubelightNavbar({
                     damping: 30,
                   }}
                 >
-                  {/* Overhead Signal Red Tubelight Bar + Soft Radial Glow */}
-                  <div className="absolute -top-2 left-1/2 h-1 w-8 -translate-x-1/2 rounded-t-full bg-[#DC2626]">
-                    <div className="absolute -top-2 -left-2 h-6 w-12 rounded-full bg-[#DC2626]/30 blur-md" />
-                    <div className="absolute -top-1 left-0 h-5 w-8 rounded-full bg-[#DC2626]/25 blur-sm" />
-                    <div className="absolute top-0 left-2 h-4 w-4 rounded-full bg-[#DC2626]/30 blur-xs" />
+                  {/* Sliding Dumbbell Indicator above Active Tab */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full bg-white px-1.5 py-0.5 shadow-[0_2px_8px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/25"
+                  >
+                    <svg
+                      width="22"
+                      height="10"
+                      viewBox="0 0 22 10"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      {/* Left plates */}
+                      <rect x="0.5" y="2" width="2" height="6" rx="0.8" fill="#0F141A" />
+                      <rect x="3" y="0.75" width="2.5" height="8.5" rx="1" fill="#DC2626" />
+                      {/* Center bar */}
+                      <rect x="5.5" y="4" width="11" height="2" rx="1" fill="#0F141A" />
+                      {/* Right plates */}
+                      <rect x="16.5" y="0.75" width="2.5" height="8.5" rx="1" fill="#DC2626" />
+                      <rect x="19.5" y="2" width="2" height="6" rx="0.8" fill="#0F141A" />
+                    </svg>
                   </div>
                 </motion.div>
               )}
