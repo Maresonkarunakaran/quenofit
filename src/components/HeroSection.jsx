@@ -152,14 +152,14 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
                     <img
                       src="/images/demo/owner-desktop.png"
                       alt="QUENOFIT Gym Owner Desktop Dashboard"
-                      className="w-full h-auto object-cover"
+                      className="w-full h-64 sm:h-80 object-cover object-top"
                     />
                   </div>
-                  <div className="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:-right-3 w-36 sm:w-40 mx-auto overflow-hidden rounded-2xl border-2 border-white bg-[#0F141A] shadow-2xl">
+                  <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-3 sm:right-3 w-36 sm:w-40 mx-auto overflow-hidden rounded-2xl border-2 border-white bg-[#0F141A] shadow-2xl">
                     <img
                       src="/images/demo/owner-mobile.png"
                       alt="QUENOFIT Gym Owner Mobile View"
-                      className="w-full h-auto object-cover"
+                      className="w-full h-48 sm:h-56 object-cover object-top"
                     />
                   </div>
                 </div>
