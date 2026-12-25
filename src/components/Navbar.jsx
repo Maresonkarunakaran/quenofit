@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   CreditCard,
@@ -20,9 +21,13 @@ export const QUENOFIT_NAV_ITEMS = [
 ];
 
 export function QuenofitLogo({ dark = false, onNavigate }) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <a
       href="/"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onClick={(e) => {
         if (onNavigate) {
           e.preventDefault();
@@ -31,7 +36,7 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
       }}
       className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
-      <QuenofitAnimatedMark dark={dark} className="h-10 w-auto" />
+      <QuenofitAnimatedMark dark={dark} isHovered={isHovered} className="h-10 w-auto" />
       <div className="flex flex-col leading-none">
         <span
           className={`text-lg font-extrabold tracking-[-0.02em] ${
