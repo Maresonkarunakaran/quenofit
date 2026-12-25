@@ -131,14 +131,14 @@ export default function App() {
     switch (currentPath) {
       case '/features':
         return (
-          <Reveal key="features">
+          <Reveal key="features" immediate>
             <FeaturesBento />
           </Reveal>
         );
       case '/who-uses-it':
         return (
           <div key="who-uses-it">
-            <Reveal>
+            <Reveal immediate>
               <RoleSwitcher />
             </Reveal>
             <Reveal>
@@ -148,20 +148,20 @@ export default function App() {
         );
       case '/how-it-works':
         return (
-          <Reveal key="how-it-works">
+          <Reveal key="how-it-works" immediate>
             <HowItWorks />
           </Reveal>
         );
       case '/pricing':
         return (
-          <Reveal key="pricing">
+          <Reveal key="pricing" immediate>
             <PricingSection onSelectPlan={(plan) => scrollToDemo(plan)} />
           </Reveal>
         );
       case '/faq':
         return (
           <div key="faq">
-            <Reveal>
+            <Reveal immediate>
               <FaqSection />
             </Reveal>
             <Reveal>
