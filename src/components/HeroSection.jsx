@@ -31,8 +31,23 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
 
   return (
     <section className="bg-[#F8FAFC]">
-      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white bg-arch-grid shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
+        {/* Gym Workout Background Image with Clean High-Contrast Overlay */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img
+            src="/images/hero-workout.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center opacity-25 sm:opacity-30"
+          />
+          <div
+            className={`absolute inset-0 transition-all duration-700 ${
+              isHeroSettled
+                ? 'bg-gradient-to-r from-white/95 via-white/88 to-white/75'
+                : 'bg-white/80 backdrop-blur-[2px]'
+            }`}
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
           {!isHeroSettled ? (
             /* Stage 1: Centered Logo, Company Name, and Main Headline only */
             <div className="flex min-h-[calc(100vh-4rem)] sm:min-h-[520px] flex-col items-center justify-center text-center">
@@ -134,8 +149,8 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 shadow-sm">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src="/images/hero-gym-floor.jpg"
-                    alt="Modern gym floor managed with QUENOFIT"
+                    src="/images/hero-workout.jpg"
+                    alt="Gym member training with battle ropes"
                     className="h-12 w-16 shrink-0 rounded-xl object-cover"
                   />
                   <div className="min-w-0">
