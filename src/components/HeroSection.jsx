@@ -31,19 +31,19 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
 
   return (
     <section className="bg-[#F8FAFC]">
-      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
-        {/* Gym Workout Background Image with Clean High-Contrast Overlay */}
+      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#1E293B] bg-[#0F141A] shadow-[0_16px_48px_rgba(15,20,26,0.22)]">
+        {/* Uploaded Gym Background Image with High-Contrast Dark Scrim */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <img
-            src="/images/hero-workout.jpg"
+            src="/images/hero-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center opacity-25 sm:opacity-30"
+            className="h-full w-full object-cover object-center"
           />
           <div
             className={`absolute inset-0 transition-all duration-700 ${
               isHeroSettled
-                ? 'bg-gradient-to-r from-white/95 via-white/88 to-white/75'
-                : 'bg-white/80 backdrop-blur-[2px]'
+                ? 'bg-gradient-to-r from-[#0F141A]/85 via-[#0F141A]/68 to-[#0F141A]/45'
+                : 'bg-[#0F141A]/55'
             }`}
           />
         </div>
@@ -56,12 +56,12 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                 transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
                 className="inline-flex flex-col sm:flex-row items-center gap-4 select-none"
               >
-                <QuenofitAnimatedMark className="h-20 sm:h-24 w-auto" />
+                <QuenofitAnimatedMark dark className="h-20 sm:h-24 w-auto drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]" />
                 <div className="flex flex-col items-center sm:items-start leading-none">
-                  <span className="text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl">
-                    QUENO<span className="text-[#DC2626]">FIT</span>
+                  <span className="text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                    QUENO<span className="text-[#EF4444]">FIT</span>
                   </span>
-                  <span className="mt-1.5 text-xs font-bold tracking-[0.16em] text-[#64748B] uppercase sm:text-sm">
+                  <span className="mt-1.5 text-xs font-bold tracking-[0.16em] text-slate-300 uppercase sm:text-sm">
                     by Quenoxa Global Technologies
                   </span>
                 </div>
@@ -70,10 +70,10 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
               <motion.h1
                 layoutId="hero-headline"
                 transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
-                className="mt-8 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
+                className="mt-8 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06] drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)]"
               >
                 Run Your Entire Gym From{' '}
-                <span className="text-[#DC2626]">One Simple Screen.</span>
+                <span className="text-[#EF4444]">One Simple Screen.</span>
               </motion.h1>
             </div>
           ) : (
@@ -87,8 +87,8 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                   transition={{ duration: 0.4, delay: 0.15, ease: 'easeOut' }}
                   className="block"
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-white shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-[#EF4444]" />
                     Complete Gym Management Software
                   </div>
                 </motion.div>
@@ -96,10 +96,10 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                 <motion.h1
                   layoutId="hero-headline"
                   transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
-                  className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
+                  className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06] drop-shadow-[0_2px_14px_rgba(0,0,0,0.4)]"
                 >
                   Run Your Entire Gym From{' '}
-                  <span className="text-[#DC2626]">One Simple Screen.</span>
+                  <span className="text-[#EF4444]">One Simple Screen.</span>
                 </motion.h1>
 
                 <motion.div
@@ -107,7 +107,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
                 >
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
                     Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
                     trainers, and enquiries across one or multiple branches.
                   </p>
@@ -117,7 +117,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                     <button
                       type="button"
                       onClick={onBookDemo}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DC2626] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(220,38,38,0.24)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DC2626] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(220,38,38,0.4)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
                     >
                       Book a Free Demo
                       <ArrowRight className="h-4 w-4" />
@@ -125,15 +125,15 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                     <button
                       type="button"
                       onClick={handleHowItWorks}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F141A] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E293B]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0F141A] shadow-sm transition-colors hover:bg-slate-100"
                     >
                       See How It Works
                     </button>
                   </div>
 
                   {/* Subtle Trust Note */}
-                  <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
-                    <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
+                  <p className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-300">
+                    <CheckCircle2 className="h-4 w-4 text-[#22C55E] shrink-0" />
                     <span>No card required • Quick setup</span>
                   </p>
                 </motion.div>
