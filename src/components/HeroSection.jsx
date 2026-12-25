@@ -17,6 +17,7 @@ import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
 export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPastHero = false }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
+  const [viewMode, setViewMode] = useState('screen');
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
 
   const handleHowItWorks = () => {
@@ -101,22 +102,68 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
 
             {/* Right Interactive Gym Owner Dashboard Mockup */}
             <div className="min-w-0 lg:col-span-6 relative">
-              <div className="mb-3 flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 shadow-sm">
-                <img
-                  src="/images/hero-gym-floor.jpg"
-                  alt="Modern gym floor managed with QUENOFIT"
-                  className="h-14 w-20 sm:w-24 shrink-0 rounded-xl object-cover"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold text-[#0F141A] leading-snug">
-                    Built for Independent Gyms, Studios &amp; Multi-Branch Chains
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#64748B] leading-snug">
-                    Switch branches below to see live members, collections &amp; dues
-                  </p>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 shadow-sm">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src="/images/hero-gym-floor.jpg"
+                    alt="Modern gym floor managed with QUENOFIT"
+                    className="h-12 w-16 shrink-0 rounded-xl object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#0F141A] leading-snug">
+                      Actual QUENOFIT Software Preview
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#64748B] leading-snug">
+                      Desktop &amp; Mobile views for Gym Owners
+                    </p>
+                  </div>
+                </div>
+
+                {/* Toggle between Software Screen & Interactive KPIs */}
+                <div className="inline-flex rounded-full border border-[#E2E8F0] bg-white p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('screen')}
+                    className={`rounded-full px-3 py-1 transition-colors ${
+                      viewMode === 'screen'
+                        ? 'bg-[#0F141A] text-white'
+                        : 'text-[#64748B] hover:text-[#0F141A]'
+                    }`}
+                  >
+                    App UI
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('live')}
+                    className={`rounded-full px-3 py-1 transition-colors ${
+                      viewMode === 'live'
+                        ? 'bg-[#0F141A] text-white'
+                        : 'text-[#64748B] hover:text-[#0F141A]'
+                    }`}
+                  >
+                    Live KPIs
+                  </button>
                 </div>
               </div>
 
+              {viewMode === 'screen' ? (
+                <div className="relative rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-3 sm:p-4 shadow-[0_20px_50px_rgba(15,20,26,0.12)]">
+                  <div className="overflow-hidden rounded-2xl border border-slate-800 bg-white">
+                    <img
+                      src="/images/demo/owner-desktop.png"
+                      alt="QUENOFIT Gym Owner Desktop Dashboard"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <div className="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:-right-3 w-36 sm:w-40 mx-auto overflow-hidden rounded-2xl border-2 border-white bg-[#0F141A] shadow-2xl">
+                    <img
+                      src="/images/demo/owner-mobile.png"
+                      alt="QUENOFIT Gym Owner Mobile View"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                </div>
+              ) : (
               <div className="rounded-3xl border border-[#E2E8F0]/80 bg-white shadow-[0_20px_50px_rgba(15,20,26,0.08)] overflow-hidden">
               {/* Mockup Window Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#0F141A] px-4 py-3 text-white">
@@ -280,10 +327,11 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
                   </div>
                 </div>
               </div>
+              </div>
+              )}
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   );

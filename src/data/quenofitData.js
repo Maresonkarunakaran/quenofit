@@ -87,6 +87,8 @@ export const ROLE_TABS = [
       'Download monthly collection and expiry reports anytime',
     ],
     restrictions: 'Private to your gym business: no outsider can ever see your gym data.',
+    desktopImage: '/images/demo/owner-desktop.png',
+    mobileImage: '/images/demo/owner-mobile.png',
     preview: {
       header: 'Gym Owner View — All 3 Branches',
       metrics: [
@@ -114,6 +116,8 @@ export const ROLE_TABS = [
       'Monitor today’s check-ins and expiring memberships',
     ],
     restrictions: 'Sees only their assigned branch—cannot view other branches or owner-only reports.',
+    desktopImage: '/images/demo/branch-desktop.png',
+    mobileImage: '/images/demo/branch-mobile.png',
     preview: {
       header: 'Branch Manager Desk — Indiranagar Flagship',
       metrics: [
@@ -141,6 +145,8 @@ export const ROLE_TABS = [
       'Record fitness progress and coaching notes',
     ],
     restrictions: 'Cannot see your gym’s income, fee collections, receipts, or money reports.',
+    desktopImage: null,
+    mobileImage: '/images/demo/trainer-mobile.png',
     preview: {
       header: 'Trainer Workspace — My Assigned Members (18)',
       metrics: [
@@ -168,6 +174,8 @@ export const ROLE_TABS = [
       'Follow their trainer’s workout plan & attendance summary',
     ],
     restrictions: 'Sees only their own personal profile—cannot view other members or gym details.',
+    desktopImage: null,
+    mobileImage: '/images/demo/member-mobile.png',
     preview: {
       header: 'Member Phone View — Rohan Kulkarni',
       metrics: [

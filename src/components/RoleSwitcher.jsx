@@ -127,26 +127,32 @@ export default function RoleSwitcher() {
                   ))}
                 </div>
 
-                <div className="rounded-lg border border-[#E2E8F0] bg-white overflow-hidden">
-                  <div className="divide-y divide-[#E2E8F0]">
-                    {activeRole.preview.rows.map((row) => (
-                      <div
-                        key={row.col1}
-                        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs"
-                      >
-                        <div>
-                          <p className="font-bold text-[#0F141A]">{row.col1}</p>
-                          <p className="text-[#64748B]">{row.col2}</p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-semibold text-[#1E293B] tabular-nums">{row.col3}</p>
-                          <span className="inline-block mt-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 text-[10px] font-bold text-[#0F141A]">
-                            {row.status}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                {/* Real Software UI Showcase */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5">
+                  {activeRole.desktopImage && (
+                    <div className="w-full sm:flex-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
+                      <img
+                        src={activeRole.desktopImage}
+                        alt={`${activeRole.label} desktop screen`}
+                        className="w-full h-48 sm:h-56 object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  {activeRole.mobileImage && (
+                    <div
+                      className={`shrink-0 overflow-hidden rounded-2xl border-2 border-[#0F141A] bg-[#0F141A] shadow-md ${
+                        activeRole.desktopImage ? 'w-32 sm:w-36' : 'w-48 sm:w-56'
+                      }`}
+                    >
+                      <img
+                        src={activeRole.mobileImage}
+                        alt={`${activeRole.label} mobile app screen`}
+                        className={`w-full object-cover object-top ${
+                          activeRole.desktopImage ? 'h-48 sm:h-56' : 'h-64 sm:h-72'
+                        }`}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
