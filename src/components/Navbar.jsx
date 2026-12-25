@@ -33,8 +33,8 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
       <img
         src="/images/quenofit-logo.jpg"
         alt="QUENOFIT logo"
-        className={`h-10 w-10 rounded-xl object-contain bg-white p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105 ${
-          dark ? 'border border-slate-700' : 'border border-[#E2E8F0]'
+        className={`h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105 ${
+          dark ? '' : 'mix-blend-multiply'
         }`}
       />
       <div className="flex flex-col leading-none">
