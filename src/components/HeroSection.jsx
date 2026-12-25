@@ -17,7 +17,6 @@ import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
 export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPastHero = false }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
-  const [heroLogoHovered, setHeroLogoHovered] = useState(false);
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
 
   const handleHowItWorks = () => {
@@ -39,14 +38,9 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
               <motion.div
                 layoutId="quenofit-brand"
                 transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
-                onMouseEnter={() => setHeroLogoHovered(true)}
-                onMouseLeave={() => setHeroLogoHovered(false)}
-                className="inline-flex items-center gap-4 cursor-pointer select-none"
+                className="inline-flex items-center gap-4 select-none"
               >
-                <QuenofitAnimatedMark
-                  isHovered={heroLogoHovered}
-                  className="h-20 sm:h-24 w-auto"
-                />
+                <QuenofitAnimatedMark className="h-20 sm:h-24 w-auto" />
                 <div className="flex flex-col leading-none">
                   <span className="text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl">
                     QUENO<span className="text-[#DC2626]">FIT</span>

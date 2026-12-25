@@ -145,7 +145,7 @@ export default function App() {
         onNavigate={navigate}
         onBookDemo={() => scrollToDemo()}
         onLoginClick={() => setShowLoginModal(true)}
-        showLogo={currentPath !== '/' || isScrolledPastHero}
+        showNavbar={currentPath !== '/' || isScrolledPastHero}
       />
 
       <main className="flex-1">{renderPageContent()}</main>

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -22,22 +21,18 @@ export const QUENOFIT_NAV_ITEMS = [
 ];
 
 export function QuenofitLogo({ dark = false, onNavigate }) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
     <a
       href="/"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       onClick={(e) => {
         if (onNavigate) {
           e.preventDefault();
           onNavigate('/');
         }
       }}
-      className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+      className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
-      <QuenofitAnimatedMark dark={dark} isHovered={isHovered} className="h-10 w-auto" />
+      <QuenofitAnimatedMark dark={dark} className="h-10 w-auto" />
       <div className="flex flex-col leading-none">
         <span
           className={`text-lg font-extrabold tracking-[-0.02em] ${
@@ -63,8 +58,12 @@ export default function Navbar({
   onNavigate,
   onBookDemo,
   onLoginClick,
-  showLogo = true,
+  showNavbar = true,
 }) {
+  if (!showNavbar) {
+    return null;
+  }
+
   const activeItem =
     QUENOFIT_NAV_ITEMS.find((item) => item.url === currentPath) || QUENOFIT_NAV_ITEMS[0];
 
@@ -74,18 +73,21 @@ export default function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
+      <motion.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md"
+      >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr]">
           {/* Left: QUENOFIT Brand Mark (travels smoothly from Hero center on scroll) */}
           <div className="flex items-center min-h-[40px]">
-            {showLogo && (
-              <motion.div
-                layoutId="quenofit-brand"
-                transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
-              >
-                <QuenofitLogo onNavigate={onNavigate} />
-              </motion.div>
-            )}
+            <motion.div
+              layoutId="quenofit-brand"
+              transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
+            >
+              <QuenofitLogo onNavigate={onNavigate} />
+            </motion.div>
           </div>
 
           {/* Center: Desktop Dumbbell Navbar Pill */}
@@ -117,7 +119,7 @@ export default function Navbar({
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Bottom Floating Dumbbell Dock */}
       <div className="md:hidden">
