@@ -8,6 +8,7 @@ import {
   Users,
 } from 'lucide-react';
 import { TubelightNavbar } from './ui/tubelight-navbar';
+import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
 export const QUENOFIT_NAV_ITEMS = [
   { name: 'Home', url: '/', icon: Home },
@@ -30,11 +31,7 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
       }}
       className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
-      <img
-        src="/images/quenofit-logo.png"
-        alt="QUENOFIT logo"
-        className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-      />
+      <QuenofitAnimatedMark dark={dark} className="h-10 w-auto" />
       <div className="flex flex-col leading-none">
         <span
           className={`text-lg font-extrabold tracking-[-0.02em] ${
