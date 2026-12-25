@@ -46,20 +46,56 @@ export default function App() {
 
     if (isHeroSettled) return;
 
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const handleWheel = (e) => {
+      if (e.deltaY > 0 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
         setIsHeroSettled(true);
       }
     };
 
-    const timer = setTimeout(() => {
-      setIsHeroSettled(true);
-    }, 1350);
+    const handleTouchStart = (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleTouchMove = (e) => {
+      if (e.touches.length === 1) {
+        const dy = touchStartY - e.touches[0].clientY;
+        const dx = Math.abs(touchStartX - e.touches[0].clientX);
+        if (dy > 16 && dy > dx) {
+          e.preventDefault();
+          setIsHeroSettled(true);
+        }
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        setIsHeroSettled(true);
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
+    window.addEventListener('keydown', handleKeyDown);
+
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener('scroll', handleScroll);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [currentPath, isHeroSettled]);
 
