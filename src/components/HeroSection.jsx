@@ -31,7 +31,13 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
 
   return (
     <section className="bg-[#F8FAFC]">
-      <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#1E293B] bg-[#0F141A] shadow-[0_16px_48px_rgba(15,20,26,0.22)]">
+      <div
+        className={`relative overflow-hidden bg-[#0F141A] shadow-[0_16px_48px_rgba(15,20,26,0.22)] transition-all duration-500 ${
+          isHeroSettled
+            ? 'rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#1E293B]'
+            : 'min-h-screen min-h-[100dvh]'
+        }`}
+      >
         {/* Uploaded Gym Background Image with High-Contrast Dark Scrim */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <img
@@ -47,10 +53,16 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
             }`}
           />
         </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div
+          className={`relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
+            isHeroSettled
+              ? 'py-8 sm:py-12 lg:py-14'
+              : 'flex min-h-screen min-h-[100dvh] items-center justify-center py-8'
+          }`}
+        >
           {!isHeroSettled ? (
             /* Stage 1: Centered Logo, Company Name, and Main Headline only */
-            <div className="flex min-h-[calc(100vh-4rem)] sm:min-h-[520px] flex-col items-center justify-center text-center">
+            <div className="flex w-full flex-col items-center justify-center text-center">
               <motion.div
                 layoutId="quenofit-brand"
                 transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
