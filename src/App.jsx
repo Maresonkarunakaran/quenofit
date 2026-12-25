@@ -33,6 +33,16 @@ export default function App() {
   );
   const [preselectedPlan, setPreselectedPlan] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolledPastHero(window.scrollY > 120);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentPath]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -132,6 +142,7 @@ export default function App() {
         onNavigate={navigate}
         onBookDemo={() => scrollToDemo()}
         onLoginClick={() => setShowLoginModal(true)}
+        showLogo={currentPath !== '/' || isScrolledPastHero}
       />
 
       <main className="flex-1">{renderPageContent()}</main>

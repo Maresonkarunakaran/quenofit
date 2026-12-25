@@ -12,9 +12,11 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { BRANCH_DASHBOARD_DATA } from '../data/quenofitData';
+import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
 export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
+  const [heroLogoHovered, setHeroLogoHovered] = useState(false);
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
 
   const handleHowItWorks = () => {
@@ -33,9 +35,28 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column */}
             <div className="min-w-0 lg:col-span-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                Complete Gym Management Software
+              {/* Hero Brand Lockup (moves to top-left Navbar on scroll) */}
+              <div
+                onMouseEnter={() => setHeroLogoHovered(true)}
+                onMouseLeave={() => setHeroLogoHovered(false)}
+                className="mb-5 inline-flex items-center gap-3 cursor-pointer"
+              >
+                <QuenofitAnimatedMark isHovered={heroLogoHovered} className="h-14 w-auto" />
+                <div className="flex flex-col leading-none">
+                  <span className="text-2xl font-extrabold tracking-[-0.02em] text-[#0F141A] sm:text-3xl">
+                    QUENO<span className="text-[#DC2626]">FIT</span>
+                  </span>
+                  <span className="mt-1 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+                    by Quenoxa Global Technologies
+                  </span>
+                </div>
+              </div>
+
+              <div className="block">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                  Complete Gym Management Software
+                </div>
               </div>
 
               <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
