@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Building2,
@@ -14,7 +15,7 @@ import {
 import { BRANCH_DASHBOARD_DATA } from '../data/quenofitData';
 import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
-export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
+export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPastHero = false }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
   const [heroLogoHovered, setHeroLogoHovered] = useState(false);
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
@@ -31,27 +32,36 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks }) {
   return (
     <section className="bg-[#F8FAFC]">
       <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white bg-arch-grid shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy Column */}
-            <div className="min-w-0 lg:col-span-6 animate-fade-up">
-              {/* Hero Brand Lockup (moves to top-left Navbar on scroll) */}
-              <div
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          {/* Centered Large Hero Brand Lockup (smoothly travels to top-left Navbar on scroll) */}
+          <div className="mb-8 flex min-h-[88px] sm:min-h-[104px] items-center justify-center">
+            {!isScrolledPastHero && (
+              <motion.div
+                layoutId="quenofit-brand"
+                transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
                 onMouseEnter={() => setHeroLogoHovered(true)}
                 onMouseLeave={() => setHeroLogoHovered(false)}
-                className="mb-5 inline-flex items-center gap-3 cursor-pointer"
+                className="inline-flex items-center gap-4 cursor-pointer select-none"
               >
-                <QuenofitAnimatedMark isHovered={heroLogoHovered} className="h-14 w-auto" />
+                <QuenofitAnimatedMark
+                  isHovered={heroLogoHovered}
+                  className="h-20 sm:h-24 w-auto"
+                />
                 <div className="flex flex-col leading-none">
-                  <span className="text-2xl font-extrabold tracking-[-0.02em] text-[#0F141A] sm:text-3xl">
+                  <span className="text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl">
                     QUENO<span className="text-[#DC2626]">FIT</span>
                   </span>
-                  <span className="mt-1 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+                  <span className="mt-1.5 text-xs font-bold tracking-[0.16em] text-[#64748B] uppercase sm:text-sm">
                     by Quenoxa Global Technologies
                   </span>
                 </div>
-              </div>
+              </motion.div>
+            )}
+          </div>
 
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy Column */}
+            <div className="min-w-0 lg:col-span-6 animate-fade-up">
               <div className="block">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-[#DC2626]" />

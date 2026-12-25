@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CreditCard,
@@ -76,21 +76,16 @@ export default function Navbar({
     <>
       <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr]">
-          {/* Left: QUENOFIT Brand Mark (hidden at top of Home Hero, appears on scroll) */}
+          {/* Left: QUENOFIT Brand Mark (travels smoothly from Hero center on scroll) */}
           <div className="flex items-center min-h-[40px]">
-            <AnimatePresence>
-              {showLogo && (
-                <motion.div
-                  key="header-logo"
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -12 }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
-                >
-                  <QuenofitLogo onNavigate={onNavigate} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {showLogo && (
+              <motion.div
+                layoutId="quenofit-brand"
+                transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
+              >
+                <QuenofitLogo onNavigate={onNavigate} />
+              </motion.div>
+            )}
           </div>
 
           {/* Center: Desktop Dumbbell Navbar Pill */}
@@ -104,21 +99,21 @@ export default function Navbar({
           </div>
 
           {/* Right: Companion Actions (Mobile keeps Demo CTA clean) */}
-          <div className="flex items-center justify-end gap-2.5">
+          <div className="flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onLoginClick}
-              className="hidden sm:inline-flex h-10 items-center rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F141A] transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
+              className="hidden sm:inline-flex h-10 items-center whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F141A] transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
             >
               Login
             </button>
             <button
               type="button"
               onClick={onBookDemo}
-              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#DC2626] px-4 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C]"
             >
               <span>Book Free Demo</span>
-              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
             </button>
           </div>
         </div>

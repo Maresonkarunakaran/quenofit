@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { LayoutGroup } from 'framer-motion';
 import { X, ShieldCheck } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -120,6 +121,7 @@ export default function App() {
             <HeroSection
               onBookDemo={() => scrollToDemo()}
               onSeeHowItWorks={() => navigate('/how-it-works')}
+              isScrolledPastHero={isScrolledPastHero}
             />
             <Reveal>
               <PainPoints />
@@ -136,7 +138,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F141A]">
+    <LayoutGroup>
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F141A]">
       <Navbar
         currentPath={currentPath}
         onNavigate={navigate}
@@ -221,6 +224,7 @@ export default function App() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </LayoutGroup>
   );
 }
