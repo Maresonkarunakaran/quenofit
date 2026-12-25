@@ -34,16 +34,34 @@ export default function App() {
   );
   const [preselectedPlan, setPreselectedPlan] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+  const [isHeroSettled, setIsHeroSettled] = useState(() =>
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) !== '/' : false
+  );
 
   useEffect(() => {
+    if (currentPath !== '/') {
+      setIsHeroSettled(true);
+      return;
+    }
+
+    if (isHeroSettled) return;
+
     const handleScroll = () => {
-      setIsScrolledPastHero(window.scrollY > 120);
+      if (window.scrollY > 10) {
+        setIsHeroSettled(true);
+      }
     };
-    handleScroll();
+
+    const timer = setTimeout(() => {
+      setIsHeroSettled(true);
+    }, 1350);
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentPath]);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [currentPath, isHeroSettled]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -59,6 +77,7 @@ export default function App() {
       window.history.pushState({}, '', next);
     }
     setCurrentPath(next);
+    setIsHeroSettled(next !== '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -121,7 +140,7 @@ export default function App() {
             <HeroSection
               onBookDemo={() => scrollToDemo()}
               onSeeHowItWorks={() => navigate('/how-it-works')}
-              isScrolledPastHero={isScrolledPastHero}
+              isHeroSettled={isHeroSettled}
             />
             <Reveal>
               <PainPoints />
@@ -145,7 +164,7 @@ export default function App() {
         onNavigate={navigate}
         onBookDemo={() => scrollToDemo()}
         onLoginClick={() => setShowLoginModal(true)}
-        showNavbar={currentPath !== '/' || isScrolledPastHero}
+        showNavbar={currentPath !== '/' || isHeroSettled}
       />
 
       <main className="flex-1">{renderPageContent()}</main>

@@ -74,17 +74,17 @@ export default function Navbar({
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
         className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md"
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr]">
-          {/* Left: QUENOFIT Brand Mark (travels smoothly from Hero center on scroll) */}
+          {/* Left: QUENOFIT Brand Mark (travels smoothly from Hero center) */}
           <div className="flex items-center min-h-[40px]">
             <motion.div
               layoutId="quenofit-brand"
-              transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
+              transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
             >
               <QuenofitLogo onNavigate={onNavigate} />
             </motion.div>

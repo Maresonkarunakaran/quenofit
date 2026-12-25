@@ -15,7 +15,7 @@ import {
 import { BRANCH_DASHBOARD_DATA } from '../data/quenofitData';
 import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 
-export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPastHero = false }) {
+export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled = false }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
   const [viewMode, setViewMode] = useState('screen');
   const data = BRANCH_DASHBOARD_DATA[selectedBranch];
@@ -33,16 +33,16 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
     <section className="bg-[#F8FAFC]">
       <div className="relative overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#E2E8F0]/80 bg-white bg-arch-grid shadow-[0_12px_40px_rgba(15,20,26,0.06)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          {/* Centered Large Hero Brand Lockup (smoothly travels to top-left Navbar on scroll) */}
-          <div className="mb-8 flex min-h-[88px] sm:min-h-[104px] items-center justify-center">
-            {!isScrolledPastHero && (
+          {!isHeroSettled ? (
+            /* Stage 1: Centered Logo, Company Name, and Main Headline only */
+            <div className="flex min-h-[calc(100vh-4rem)] sm:min-h-[520px] flex-col items-center justify-center text-center">
               <motion.div
                 layoutId="quenofit-brand"
-                transition={{ type: 'spring', stiffness: 210, damping: 26, mass: 0.9 }}
-                className="inline-flex items-center gap-4 select-none"
+                transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                className="inline-flex flex-col sm:flex-row items-center gap-4 select-none"
               >
                 <QuenofitAnimatedMark className="h-20 sm:h-24 w-auto" />
-                <div className="flex flex-col leading-none">
+                <div className="flex flex-col items-center sm:items-start leading-none">
                   <span className="text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl">
                     QUENO<span className="text-[#DC2626]">FIT</span>
                   </span>
@@ -51,57 +51,86 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
                   </span>
                 </div>
               </motion.div>
-            )}
-          </div>
 
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy Column */}
-            <div className="min-w-0 lg:col-span-6 animate-fade-up">
-              <div className="block">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                  Complete Gym Management Software
-                </div>
-              </div>
-
-              <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+              <motion.h1
+                layoutId="hero-headline"
+                transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                className="mt-8 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
+              >
                 Run Your Entire Gym From{' '}
                 <span className="text-[#DC2626]">One Simple Screen.</span>
-              </h1>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
-                Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
-                trainers, and enquiries across one or multiple branches.
-              </p>
-
-              {/* Primary & Secondary Pill CTAs */}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button
-                  type="button"
-                  onClick={onBookDemo}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DC2626] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(220,38,38,0.24)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+              </motion.h1>
+            </div>
+          ) : (
+            /* Stage 2: Headline settles on the Left, Dashboard fades in on the Right */
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              {/* Left Copy Column */}
+              <div className="min-w-0 lg:col-span-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.15, ease: 'easeOut' }}
+                  className="block"
                 >
-                  Book a Free Demo
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleHowItWorks}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F141A] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E293B]"
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#1E293B] shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                    Complete Gym Management Software
+                  </div>
+                </motion.div>
+
+                <motion.h1
+                  layoutId="hero-headline"
+                  transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                  className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-[#0F141A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
                 >
-                  See How It Works
-                </button>
+                  Run Your Entire Gym From{' '}
+                  <span className="text-[#DC2626]">One Simple Screen.</span>
+                </motion.h1>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
+                >
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-lg">
+                    Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
+                    trainers, and enquiries across one or multiple branches.
+                  </p>
+
+                  {/* Primary & Secondary Pill CTAs */}
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <button
+                      type="button"
+                      onClick={onBookDemo}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DC2626] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(220,38,38,0.24)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+                    >
+                      Book a Free Demo
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleHowItWorks}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F141A] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E293B]"
+                    >
+                      See How It Works
+                    </button>
+                  </div>
+
+                  {/* Subtle Trust Note */}
+                  <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                    <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
+                    <span>No card required • Quick setup</span>
+                  </p>
+                </motion.div>
               </div>
 
-              {/* Subtle Trust Note */}
-              <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#64748B]">
-                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
-                <span>No card required • Quick setup</span>
-              </p>
-            </div>
-
-            {/* Right Interactive Gym Owner Dashboard Mockup */}
-            <div className="min-w-0 lg:col-span-6 relative">
+              {/* Right Interactive Gym Owner Dashboard Mockup (fades in smoothly) */}
+              <motion.div
+                initial={{ opacity: 0, x: 24, scale: 0.98 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ duration: 0.55, delay: 0.25, ease: 'easeOut' }}
+                className="min-w-0 lg:col-span-6 relative"
+              >
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 shadow-sm">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
@@ -329,8 +358,9 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isScrolledPas
               </div>
               </div>
               )}
+              </motion.div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
