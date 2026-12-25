@@ -1,14 +1,10 @@
 import {
-  AlertTriangle,
-  BarChart3,
   Building2,
   CheckCircle2,
   ClipboardList,
   CreditCard,
   Dumbbell,
-  FileText,
   QrCode,
-  UserPlus,
   Users,
 } from 'lucide-react';
 
@@ -29,7 +25,7 @@ export default function FeaturesBento() {
         </div>
 
         <div className="mt-10 space-y-12 sm:space-y-16">
-          {/* Category 1: Member & Plan Management (Text Left, UI Mockup Right) */}
+          {/* Category 1: Member & Plan Management */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F141A] text-white">
@@ -55,121 +51,40 @@ export default function FeaturesBento() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>One-click plan renewals with clear Active / Expiring badges</span>
+                  <span>One-click plan renewals with clear Expiring Soon &amp; Expired alerts</span>
                 </li>
               </ul>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {/* Member Profile Card */}
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F141A] text-xs font-bold text-white">
-                          RK
-                        </span>
-                        <div>
-                          <p className="text-sm font-bold text-[#0F141A]">Rohan Kulkarni</p>
-                          <p className="text-[11px] text-[#64748B] tabular-nums">+91 98450 11223</p>
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-[#16A34A]">
-                        Active
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-2 text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-[#64748B]">Current Plan</span>
-                        <span className="font-semibold text-[#0F141A]">12-Month Full Access</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-[#64748B]">Emergency Contact</span>
-                        <span className="font-semibold text-[#0F141A] tabular-nums">+91 98450 99887</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-[#64748B]">Next Renewal</span>
-                        <span className="font-semibold text-[#16A34A]">14 Oct 2027</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="mt-4 w-full rounded-lg bg-[#0F141A] py-2 text-xs font-semibold text-white"
-                    >
-                      1-Click Renew Plan
-                    </button>
-                  </div>
-
-                  {/* Add New Member Card */}
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F141A]">
-                        <UserPlus className="h-4 w-4 text-[#DC2626]" />
-                        Add New Member
-                      </span>
-                      <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-[#D97706]">
-                        Expiring Soon
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-2.5 text-xs">
-                      <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
-                        <span className="block text-[10px] text-[#64748B]">Member Name</span>
-                        <span className="font-semibold text-[#0F141A]">Meera Nair</span>
-                      </div>
-                      <div className="rounded-lg border border-amber-300 bg-amber-50/60 px-3 py-2">
-                        <span className="block text-[10px] text-[#D97706] font-semibold">
-                          Phone Check: +91 99001 44556
-                        </span>
-                        <span className="text-[11px] font-bold text-[#0F141A]">
-                          Already registered in Indiranagar Branch
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.1)]">
+                <img
+                  src="/images/features/member-plans.png"
+                  alt="QUENOFIT Upcoming Membership Expirations and 1-Click Renew UI"
+                  className="w-full h-auto rounded-2xl object-contain"
+                />
               </div>
             </div>
           </div>
 
-          {/* Category 2: Safe QR & PIN Attendance (Image Left, Text Right) */}
+          {/* Category 2: Safe QR & PIN Attendance */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-5 sm:p-7 text-white shadow-[0_14px_38px_rgba(15,20,26,0.12)]">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.12)]">
                 <div className="grid gap-4 sm:grid-cols-12 items-center">
-                  <div className="sm:col-span-6 overflow-hidden rounded-xl border border-slate-800">
+                  <div className="sm:col-span-5 overflow-hidden rounded-2xl border border-slate-800">
                     <img
                       src="/images/qr-checkin-desk.jpg"
                       alt="Member scanning personal QR code at gym front desk"
-                      className="h-52 w-full object-cover"
+                      className="h-56 w-full object-cover"
                     />
                   </div>
-                  <div className="sm:col-span-6 space-y-3">
-                    <div className="rounded-xl border border-emerald-500/40 bg-[#1E293B] p-3.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-emerald-400">
-                          Check-In Approved
-                        </span>
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                      </div>
-                      <p className="mt-1 text-sm font-bold text-white">Rohan Kulkarni</p>
-                      <p className="text-[11px] text-slate-300">
-                        Annual Plan • Checked in at 07:14 AM
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[#DC2626]/50 bg-[#1E293B] p-3.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-red-400">
-                          Membership Expired
-                        </span>
-                        <AlertTriangle className="h-4 w-4 text-red-400" />
-                      </div>
-                      <p className="mt-1 text-sm font-bold text-white">Amit Verma</p>
-                      <p className="text-[11px] text-slate-300">
-                        Plan ended 3 days ago • Collect ₹2,500 renewal
-                      </p>
-                    </div>
+                  <div className="sm:col-span-7 overflow-hidden rounded-2xl border border-slate-800 bg-[#121212]">
+                    <img
+                      src="/images/features/attendance.png"
+                      alt="QUENOFIT Today's Attendance Summary and Scanner UI"
+                      className="w-full h-auto object-contain"
+                    />
                   </div>
                 </div>
               </div>
@@ -205,7 +120,7 @@ export default function FeaturesBento() {
             </div>
           </div>
 
-          {/* Category 3: Fees, Pending Dues & Instant Bills (Text Left, UI Mockup Right) */}
+          {/* Category 3: Fees, Pending Dues & Instant Bills */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F141A] text-white">
@@ -226,7 +141,7 @@ export default function FeaturesBento() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>Clear Paid vs Pending Dues list for quick follow-up</span>
+                  <span>Clear Paid vs Pending Dues summary for quick follow-up</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
@@ -236,109 +151,25 @@ export default function FeaturesBento() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm space-y-3">
-                    <p className="text-xs font-bold text-[#0F141A]">Monthly Fee Summary</p>
-                    <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-3">
-                      <span className="text-[11px] text-[#64748B]">Total Collections</span>
-                      <p className="text-xl font-extrabold text-[#0F141A] tabular-nums">₹3,92,000</p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-2.5">
-                        <span className="text-[10px] font-semibold text-[#16A34A]">Paid</span>
-                        <p className="text-sm font-bold text-[#0F141A] tabular-nums">₹3,67,500</p>
-                      </div>
-                      <div className="rounded-lg bg-[#FEF2F2] border border-[#FEE2E2] p-2.5">
-                        <span className="text-[10px] font-semibold text-[#DC2626]">Pending</span>
-                        <p className="text-sm font-bold text-[#DC2626] tabular-nums">₹24,500</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F141A]">
-                          <FileText className="h-4 w-4 text-[#DC2626]" />
-                          Receipt #INV-884
-                        </span>
-                        <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-[#16A34A]">
-                          PAID
-                        </span>
-                      </div>
-                      <div className="mt-3 space-y-1.5 text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-[#64748B]">Member</span>
-                          <span className="font-semibold text-[#0F141A]">Rohan Kulkarni</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-[#64748B]">Payment Mode</span>
-                          <span className="font-semibold text-[#0F141A]">UPI</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-[#64748B]">Amount</span>
-                          <span className="font-bold text-[#0F141A] tabular-nums">₹14,999</span>
-                        </div>
-                      </div>
-                    </div>
-                    <span className="mt-4 block w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 text-center text-xs font-semibold text-[#0F141A]">
-                      Download PDF Receipt
-                    </span>
-                  </div>
-                </div>
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.1)]">
+                <img
+                  src="/images/features/payments.png"
+                  alt="QUENOFIT Monthly Collections, Pending Payments and Revenue Chart UI"
+                  className="w-full max-h-[380px] rounded-2xl object-contain mx-auto"
+                />
               </div>
             </div>
           </div>
 
-          {/* Category 4: Enquiry & Walk-In Follow-Up (UI Mockup Left, Text Right) */}
+          {/* Category 4: Enquiry & Walk-In Follow-Up */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
-                <p className="text-xs font-bold text-[#0F141A] mb-3">
-                  Walk-In &amp; Enquiry Follow-Up Board
-                </p>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {[
-                    {
-                      stage: 'New',
-                      badge: 'bg-slate-200 text-[#0F141A]',
-                      name: 'Karan Joshi',
-                      note: 'Walk-in • Today',
-                    },
-                    {
-                      stage: 'Contacted',
-                      badge: 'bg-blue-100 text-blue-800',
-                      name: 'Priya Menon',
-                      note: 'Call at 5:00 PM',
-                    },
-                    {
-                      stage: 'Trial',
-                      badge: 'bg-amber-100 text-[#D97706]',
-                      name: 'Vikram Singh',
-                      note: 'Trial tomorrow',
-                    },
-                    {
-                      stage: 'Joined',
-                      badge: 'bg-emerald-100 text-[#16A34A]',
-                      name: 'Sneha Patel',
-                      note: '6-Month Plan',
-                    },
-                  ].map((col) => (
-                    <div
-                      key={col.stage}
-                      className="rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-sm"
-                    >
-                      <span
-                        className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold ${col.badge}`}
-                      >
-                        {col.stage}
-                      </span>
-                      <p className="mt-2.5 text-xs font-bold text-[#0F141A]">{col.name}</p>
-                      <p className="mt-0.5 text-[11px] text-[#64748B]">{col.note}</p>
-                    </div>
-                  ))}
-                </div>
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.1)]">
+                <img
+                  src="/images/features/enquiries.png"
+                  alt="QUENOFIT Recent Walk-In and Social Enquiries Follow-Up UI"
+                  className="w-full h-auto rounded-2xl object-contain"
+                />
               </div>
             </div>
 
@@ -371,7 +202,7 @@ export default function FeaturesBento() {
             </div>
           </div>
 
-          {/* Category 5: Trainer & Workout Management (Text Left, Photo + Card Right) */}
+          {/* Category 5: Trainer & Workout Management */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F141A] text-white">
@@ -392,7 +223,7 @@ export default function FeaturesBento() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>Manage daily coaching schedules and member check-ins</span>
+                  <span>Manage daily coaching schedules and live 1-on-1 sessions</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
@@ -402,47 +233,34 @@ export default function FeaturesBento() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.1)]">
                 <div className="grid gap-4 sm:grid-cols-12 items-center">
                   <img
                     src="/images/trainer-coaching.jpg"
                     alt="Gym trainer coaching a member with a workout plan"
-                    className="sm:col-span-7 h-56 w-full rounded-xl object-cover border border-[#E2E8F0]"
+                    className="sm:col-span-6 h-64 w-full rounded-2xl object-cover border border-slate-800"
                   />
-                  <div className="sm:col-span-5 flex justify-center">
-                    <div className="w-40 sm:w-full max-w-[185px] overflow-hidden rounded-2xl border-2 border-[#0F141A] bg-[#0F141A] shadow-md">
-                      <img
-                        src="/images/demo/trainer-mobile.png"
-                        alt="QUENOFIT Trainer Mobile App Screen"
-                        className="w-full h-56 object-cover object-top"
-                      />
-                    </div>
+                  <div className="sm:col-span-6 flex justify-center">
+                    <img
+                      src="/images/features/trainer.png"
+                      alt="QUENOFIT Trainer App Live Session and Assigned Members UI"
+                      className="max-h-72 w-auto rounded-2xl border border-slate-800 object-contain"
+                    />
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Category 6: Multi-Branch Control & Clear Reports (Visual Left, Text Right) */}
+          {/* Category 6: Multi-Branch Control & Clear Reports */}
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-7">
-              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] p-5 sm:p-7 shadow-[0_14px_38px_rgba(15,20,26,0.05)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 mb-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F141A]">
-                    <Building2 className="h-4 w-4 text-[#DC2626]" />
-                    Branch Manager &amp; Owner Reports
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#16A34A]">
-                    <BarChart3 className="h-3.5 w-3.5" /> Live Branch View
-                  </span>
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
-                  <img
-                    src="/images/demo/branch-desktop.png"
-                    alt="QUENOFIT Branch Manager Desktop Dashboard"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
+              <div className="rounded-3xl border border-[#E2E8F0]/80 bg-[#0F141A] p-4 sm:p-6 shadow-[0_14px_38px_rgba(15,20,26,0.1)]">
+                <img
+                  src="/images/features/reports.png"
+                  alt="QUENOFIT Multi-Branch Monthly Revenue and Member Growth Charts"
+                  className="w-full h-auto rounded-2xl object-contain"
+                />
               </div>
             </div>
 
@@ -465,7 +283,7 @@ export default function FeaturesBento() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>See daily check-ins and monthly collections at a glance</span>
+                  <span>See monthly revenue and member growth at a glance</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
