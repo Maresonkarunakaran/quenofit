@@ -31,11 +31,9 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
       className="inline-flex items-center gap-2.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
     >
       <img
-        src="/images/quenofit-logo.jpg"
+        src="/images/quenofit-logo.png"
         alt="QUENOFIT logo"
-        className={`h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105 ${
-          dark ? '' : 'mix-blend-multiply'
-        }`}
+        className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
       />
       <div className="flex flex-col leading-none">
         <span
