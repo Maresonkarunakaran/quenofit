@@ -30,20 +30,20 @@ export function QuenofitLogo({ dark = false, onNavigate }) {
           onNavigate('/');
         }
       }}
-      className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+      className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D]"
     >
       <QuenofitAnimatedMark dark={dark} className="h-10 w-auto" />
       <div className="flex flex-col leading-none">
         <span
           className={`text-lg font-extrabold tracking-[-0.02em] ${
-            dark ? 'text-white' : 'text-[#0F141A]'
+            dark ? 'text-white' : 'text-[#0B1F17]'
           }`}
         >
-          QUENO<span className="text-[#DC2626]">FIT</span>
+          QUENO<span className={dark ? 'text-[#A6FF00]' : 'text-[#14532D]'}>FIT</span>
         </span>
         <span
           className={`text-[10px] font-medium tracking-wider uppercase ${
-            dark ? 'text-slate-400' : 'text-[#64748B]'
+            dark ? 'text-[#D4FF80]/80' : 'text-[#5D6B62]'
           }`}
         >
           by Quenoxa
@@ -77,7 +77,7 @@ export default function Navbar({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md"
+        className="sticky top-0 z-40 w-full border-b border-[#E1E8E4] bg-white/90 backdrop-blur-md"
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr]">
           {/* Left: QUENOFIT Brand Mark (travels smoothly from Hero center) */}
@@ -105,14 +105,14 @@ export default function Navbar({
             <button
               type="button"
               onClick={onLoginClick}
-              className="hidden sm:inline-flex h-10 items-center whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F141A] transition-colors hover:border-[#64748B] hover:bg-[#F8FAFC]"
+              className="hidden sm:inline-flex h-10 items-center whitespace-nowrap rounded-full border border-[#E1E8E4] bg-white px-4 text-sm font-semibold text-[#0B1F17] transition-colors hover:border-[#14532D] hover:bg-[#F4F7F5]"
             >
               Login
             </button>
             <button
               type="button"
               onClick={onBookDemo}
-              className="inline-flex h-9 sm:h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#DC2626] px-4 sm:px-5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#A6FF00] px-4 sm:px-5 text-xs sm:text-sm font-extrabold text-[#0B1F17] shadow-sm transition-colors hover:bg-[#BCFF33]"
             >
               <span>Book Free Demo</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />

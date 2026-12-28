@@ -1,4 +1,4 @@
-// GradientBackground — "HANZO Ember Bloom"
+// GradientBackground — "Toxic Lime Athletic" Deep Athletic Green & Racing Green Mesh
 export function GradientBackground({ className = '' }) {
   return (
     <div
@@ -17,9 +17,9 @@ export function GradientBackground({ className = '' }) {
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundColor: '#262626',
+          backgroundColor: '#0B1F17',
           backgroundImage:
-            'radial-gradient(circle at 65.58% 46.03%, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.844) 10.28%, rgba(10, 10, 10, 0.5) 20.55%, rgba(10, 10, 10, 0.156) 30.83%, rgba(10, 10, 10, 0) 41.1%), radial-gradient(circle at 28.38% 73.04%, rgba(220, 40, 40, 1) 0%, rgba(220, 40, 40, 0.844) 13.78%, rgba(220, 40, 40, 0.5) 27.55%, rgba(220, 40, 40, 0.156) 41.33%, rgba(220, 40, 40, 0) 55.1%), radial-gradient(circle at 52.62% 18.32%, rgba(129, 29, 29, 1) 0%, rgba(129, 29, 29, 0.844) 16.4%, rgba(129, 29, 29, 0.5) 32.8%, rgba(129, 29, 29, 0.156) 49.2%, rgba(129, 29, 29, 0) 65.6%), radial-gradient(circle at 79.22% 84.38%, rgba(38, 38, 38, 1) 0%, rgba(38, 38, 38, 0.844) 19.02%, rgba(38, 38, 38, 0.5) 38.05%, rgba(38, 38, 38, 0.156) 57.07%, rgba(38, 38, 38, 0) 76.1%)',
+            'radial-gradient(circle at 65% 45%, rgba(7, 20, 15, 1) 0%, rgba(7, 20, 15, 0.7) 25%, rgba(7, 20, 15, 0) 55%), radial-gradient(circle at 26% 74%, rgba(20, 83, 45, 0.95) 0%, rgba(20, 83, 45, 0.45) 35%, rgba(20, 83, 45, 0) 65%), radial-gradient(circle at 80% 18%, rgba(166, 255, 0, 0.16) 0%, rgba(166, 255, 0, 0.05) 28%, rgba(166, 255, 0, 0) 55%), radial-gradient(circle at 50% 20%, rgba(16, 56, 36, 0.85) 0%, rgba(16, 56, 36, 0) 60%)',
         }}
       />
     </div>

@@ -28,19 +28,19 @@ const TRUST_PILLARS = [
 
 export function PrivacyPromise() {
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#0F141A] py-10 sm:py-12 text-white">
-      <GradientBackground className="pointer-events-none opacity-75" />
+    <section className="relative overflow-hidden border-b border-[#14532D] bg-[#0B1F17] py-10 sm:py-12 text-white">
+      <GradientBackground className="pointer-events-none opacity-85" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-red-400">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#A6FF00]">
               Privacy &amp; Safety Promise
             </p>
             <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
               Safe, Private &amp; Built for Your Gym’s Peace of Mind
             </h2>
           </div>
-          <p className="max-w-md text-sm text-slate-200">
+          <p className="max-w-md text-sm text-[#E1E8E4]">
             Keep your member records and fee collections safe, organized, and private to your
             business.
           </p>
@@ -52,11 +52,11 @@ export function PrivacyPromise() {
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-white/15 bg-[#0F141A]/70 p-5 backdrop-blur-sm"
+                className="rounded-xl border border-[#14532D] bg-[#07140F]/75 p-5 backdrop-blur-sm"
               >
-                <Icon className="h-5 w-5 text-red-400" />
+                <Icon className="h-5 w-5 text-[#A6FF00]" />
                 <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200">{item.desc}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#E1E8E4]">{item.desc}</p>
               </div>
             );
           })}
@@ -70,21 +70,21 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="border-b border-[#E2E8F0] bg-white py-10 sm:py-14">
+    <section id="faq" className="border-b border-[#E1E8E4] bg-white py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#DC2626]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#14532D]">
             Frequently Asked Questions
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold text-[#0F141A] sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-extrabold text-[#0B1F17] sm:text-4xl">
             Quick Answers for Gym Owners
           </h2>
-          <p className="mt-3 text-base text-[#64748B]">
+          <p className="mt-3 text-base text-[#5D6B62]">
             Everything gym owners usually ask before moving off paper registers and spreadsheets.
           </p>
         </div>
 
-        <div className="mt-7 divide-y divide-[#E2E8F0] rounded-3xl border border-[#E2E8F0]/80 bg-[#F8FAFC] shadow-[0_12px_36px_rgba(15,20,26,0.05)] overflow-hidden">
+        <div className="mt-7 divide-y divide-[#E1E8E4] rounded-3xl border border-[#E1E8E4] bg-[#F4F7F5] shadow-[0_12px_36px_rgba(11,31,23,0.05)] overflow-hidden">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -93,17 +93,17 @@ export function FaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#F8FAFC]"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#F4F7F5]"
                 >
-                  <span className="text-base font-bold text-[#0F141A]">{item.q}</span>
+                  <span className="text-base font-bold text-[#0B1F17]">{item.q}</span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#64748B] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#DC2626]' : ''
+                    className={`h-5 w-5 shrink-0 text-[#5D6B62] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#14532D]' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#64748B] animate-fade-up">
+                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#5D6B62] animate-fade-up">
                     {item.a}
                   </div>
                 )}

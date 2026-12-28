@@ -25,14 +25,14 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
       {/* Final CTA Conversion Band */}
       <section
         id="demo-form"
-        className="relative overflow-hidden bg-[#0F141A] py-12 sm:py-14 text-white"
+        className="relative overflow-hidden bg-[#0B1F17] py-12 sm:py-14 text-white"
       >
-        <GradientBackground className="pointer-events-none opacity-90" />
+        <GradientBackground className="pointer-events-none opacity-95" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#A6FF00]/30 bg-[#14532D]/70 px-3 py-1 text-xs font-semibold text-[#D4FF80] backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-[#A6FF00]" />
                 Quick Same-Day Setup
               </span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -57,10 +57,10 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
 
             {/* Inline Demo Request Form */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-6 sm:p-8 shadow-2xl">
+              <div className="rounded-2xl border border-[#14532D] bg-[#07140F]/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
                 {submitted ? (
                   <div className="py-8 text-center animate-fade-up">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#16A34A]/20 text-[#16A34A]">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#14532D] text-[#A6FF00]">
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
                     <h3 className="mt-4 text-xl font-bold text-white">
@@ -97,7 +97,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg font-bold text-white">Request a Free Demo</h3>
                       {preselectedPlan && (
-                        <span className="rounded bg-[#DC2626] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                        <span className="rounded bg-[#A6FF00] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0B1F17]">
                           Plan: {preselectedPlan}
                         </span>
                       )}
@@ -120,7 +120,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
                           onChange={(e) =>
                             setFormState((s) => ({ ...s, gymName: e.target.value }))
                           }
-                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                          className="w-full rounded-lg border border-[#14532D] bg-[#0B1F17] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#A6FF00] focus:outline-none"
                         />
                       </div>
 
@@ -140,7 +140,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
                           onChange={(e) =>
                             setFormState((s) => ({ ...s, ownerName: e.target.value }))
                           }
-                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                          className="w-full rounded-lg border border-[#14532D] bg-[#0B1F17] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#A6FF00] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -162,7 +162,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
                           onChange={(e) =>
                             setFormState((s) => ({ ...s, phone: e.target.value }))
                           }
-                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#DC2626] focus:outline-none"
+                          className="w-full rounded-lg border border-[#14532D] bg-[#0B1F17] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#A6FF00] focus:outline-none"
                         />
                       </div>
 
@@ -179,7 +179,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
                           onChange={(e) =>
                             setFormState((s) => ({ ...s, branches: e.target.value }))
                           }
-                          className="w-full rounded-lg border border-slate-700 bg-[#0F141A] px-3.5 py-2.5 text-sm text-white focus:border-[#DC2626] focus:outline-none"
+                          className="w-full rounded-lg border border-[#14532D] bg-[#0B1F17] px-3.5 py-2.5 text-sm text-white focus:border-[#A6FF00] focus:outline-none"
                         >
                           <option value="1 Branch">1 Branch</option>
                           <option value="2–5 Branches">2–5 Branches</option>
@@ -190,7 +190,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
 
                     <button
                       type="submit"
-                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#B91C1C]"
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A6FF00] px-6 py-3.5 text-sm font-extrabold text-[#0B1F17] shadow-sm transition-all hover:bg-[#BCFF33]"
                     >
                       Request Free Demo
                       <ArrowRight className="h-4 w-4" />
@@ -204,7 +204,7 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-[#0F141A] pt-10 pb-24 md:pb-10 text-slate-300">
+      <footer className="border-t border-[#14532D] bg-[#07140F] pt-10 pb-24 md:pb-10 text-[#E1E8E4]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -251,15 +251,15 @@ export default function FinalCtaFooter({ preselectedPlan, onNavigate }) {
               </h4>
               <ul className="mt-4 space-y-3 text-sm">
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#DC2626]" />
+                  <Mail className="h-4 w-4 text-[#A6FF00]" />
                   <span>sales@quenoxaglobal.com</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#DC2626]" />
+                  <Phone className="h-4 w-4 text-[#A6FF00]" />
                   <span className="tabular-nums">+91 80 4123 9876</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A6FF00]" />
                   <span>Bengaluru, Karnataka, India</span>
                 </li>
               </ul>
