@@ -3,6 +3,7 @@ import { LayoutGroup } from 'framer-motion';
 import { X, ShieldCheck } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import OneScreenShowcase from './components/OneScreenShowcase';
 import PainPoints from './components/PainPoints';
 import ImpactStats from './components/ImpactStats';
 import FeaturesBento from './components/FeaturesBento';
@@ -178,6 +179,12 @@ export default function App() {
               onSeeHowItWorks={() => navigate('/how-it-works')}
               isHeroSettled={isHeroSettled}
             />
+            <Reveal>
+              <OneScreenShowcase
+                onBookDemo={() => scrollToDemo()}
+                onViewPricing={() => navigate('/pricing')}
+              />
+            </Reveal>
             <Reveal>
               <PainPoints />
             </Reveal>
