@@ -18,73 +18,73 @@ import {
 } from 'lucide-react';
 
 const TOP_MARQUEE_ITEMS = [
-  { type: 'icon', icon: Users, label: 'Leads followed up', accent: 'bg-[#DC2626]' },
+  { type: 'icon', icon: Users, label: 'Member & Plan Management', accent: 'bg-[#DC2626]' },
   {
     type: 'preview',
-    title: 'Walk-In Funnel',
-    stat: '18 New → 9 Joined',
-    tag: 'This week',
+    title: 'Membership Plans',
+    stat: 'Freeze, Transfer & Renew',
+    tag: '1-Click',
     tone: 'red',
   },
-  { type: 'icon', icon: QrCode, label: 'Attendance checked', accent: 'bg-[#0F141A]' },
+  { type: 'icon', icon: QrCode, label: 'Safe QR & PIN Attendance', accent: 'bg-[#0F141A]' },
   {
     type: 'preview',
-    title: 'QR Entry Guard',
+    title: 'Entry Protection',
     stat: '0 Proxy Check-ins',
     tag: 'Verified',
     tone: 'green',
   },
-  { type: 'icon', icon: Calendar, label: 'Renewals reminded', accent: 'bg-[#DC2626]' },
+  { type: 'icon', icon: Wallet, label: 'Fees, Dues & Invoices', accent: 'bg-[#DC2626]' },
   {
     type: 'preview',
-    title: 'Auto Reminders',
-    stat: '14 Due in 7 Days',
-    tag: 'WhatsApp',
-    tone: 'amber',
-  },
-  { type: 'icon', icon: Wallet, label: 'Morning collections', accent: 'bg-[#0F141A]' },
-  {
-    type: 'preview',
-    title: 'UPI & Cash Desk',
-    stat: '₹24,850 Today',
-    tag: '14 Paid',
+    title: 'Instant Bills',
+    stat: 'Cash, UPI, Card & PDF',
+    tag: 'Paid',
     tone: 'green',
+  },
+  { type: 'icon', icon: UserCheck, label: 'Walk-In Enquiry Follow-Up', accent: 'bg-[#0F141A]' },
+  {
+    type: 'preview',
+    title: 'Multi-Branch Control',
+    stat: 'All Branches in 1 Login',
+    tag: 'Live Sync',
+    tone: 'red',
   },
 ];
 
 const BOTTOM_MARQUEE_ITEMS = [
   {
     type: 'preview',
-    title: '6-Month Growth',
-    stat: '+18.4% Revenue',
-    tag: 'All Branches',
+    title: 'Workout & Diet Plans',
+    stat: 'Sets, Reps & Meal Guide',
+    tag: 'Trainer App',
     tone: 'red',
   },
-  { type: 'icon', icon: BarChart3, label: 'Revenue tracked', accent: 'bg-[#0F141A]' },
+  { type: 'icon', icon: Dumbbell, label: 'Trainer & Workout Plans', accent: 'bg-[#0F141A]' },
   {
     type: 'preview',
-    title: 'Instant Bills',
-    stat: 'PDF Receipts Ready',
-    tag: 'Zero Errors',
+    title: 'Progress Tracking',
+    stat: 'Weight & Body Charts',
+    tag: 'Goals',
     tone: 'green',
   },
-  { type: 'icon', icon: FileText, label: 'Reports shared', accent: 'bg-[#DC2626]' },
+  { type: 'icon', icon: Calendar, label: 'Class Schedule & Booking', accent: 'bg-[#DC2626]' },
   {
     type: 'preview',
-    title: 'Front Desk Live',
-    stat: '42 On Floor Now',
-    tag: 'Real-time',
-    tone: 'red',
-  },
-  { type: 'icon', icon: UserCheck, label: 'Front desk ready', accent: 'bg-[#0F141A]' },
-  {
-    type: 'preview',
-    title: 'Expiry Alerts',
-    stat: '3 Plans Expired',
-    tag: 'Action Needed',
+    title: 'Smart Notifications',
+    stat: 'WhatsApp, SMS & Email',
+    tag: '7-Day Alert',
     tone: 'amber',
   },
-  { type: 'icon', icon: AlertTriangle, label: 'At-risk members flagged', accent: 'bg-[#DC2626]' },
+  { type: 'icon', icon: BarChart3, label: 'PDF & Excel Reports', accent: 'bg-[#0F141A]' },
+  {
+    type: 'preview',
+    title: 'Stories & Reviews',
+    stat: 'Announcements & Ratings',
+    tag: 'Member App',
+    tone: 'green',
+  },
+  { type: 'icon', icon: FileText, label: 'Member Progress & Diet', accent: 'bg-[#DC2626]' },
 ];
 
 const PHONE_MEMBERS = [
@@ -237,8 +237,8 @@ export default function OneScreenShowcase({ onBookDemo, onViewPricing }) {
                 </button>
               </div>
 
-              {/* Phone Screen Body */}
-              <div className="p-3.5 min-h-[395px]">
+              {/* Phone Screen Body (fixed height so phone size never jumps between tabs) */}
+              <div className="p-3.5 h-[438px] overflow-y-auto">
                 {phoneTab === 'overview' && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">

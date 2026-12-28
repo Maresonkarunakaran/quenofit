@@ -304,8 +304,8 @@ export default function InteractiveHeroDashboard() {
           </div>
         </nav>
 
-        {/* Interactive Content Pane */}
-        <div className="p-3.5 sm:p-4 bg-[#0B0D10] min-h-[370px] flex flex-col justify-between">
+        {/* Interactive Content Pane (fixed height so dashboard size never shifts across tabs) */}
+        <div className="p-3.5 sm:p-4 bg-[#0B0D10] h-[410px] sm:h-[400px] overflow-y-auto flex flex-col justify-between">
           {/* Live Feedback Toast */}
           {toast && (
             <div className="mb-2.5 flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-semibold text-emerald-300">
