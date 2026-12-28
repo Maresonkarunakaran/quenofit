@@ -41,7 +41,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
         <div
           className={`relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
             isHeroSettled
-              ? 'py-8 sm:py-12 lg:py-14'
+              ? 'pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-28 lg:pb-16'
               : 'flex min-h-screen min-h-[100dvh] items-center justify-center py-8'
           }`}
         >
@@ -50,7 +50,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
             <div className="flex w-full flex-col items-center justify-center text-center">
               <motion.div
                 layoutId="quenofit-brand"
-                transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-flex flex-col sm:flex-row items-center gap-4 select-none"
               >
                 <QuenofitAnimatedMark
@@ -69,7 +69,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
 
               <motion.h1
                 layoutId="hero-headline"
-                transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-8 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06] drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)]"
               >
                 Run Your Entire Gym From{' '}
@@ -77,14 +77,14 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
               </motion.h1>
             </div>
           ) : (
-            /* Stage 2: Headline settles on the Left, Usable Interactive Dashboard fades in on the Right */
+            /* Stage 2: Headline settles on the Left, Usable Interactive Dashboard fades in slowly on the Right */
             <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
               {/* Left Copy Column */}
               <div className="min-w-0 lg:col-span-5">
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.15, ease: 'easeOut' }}
+                  transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="block"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-[#A6FF00]/30 bg-[#14532D]/60 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-white shadow-sm">
@@ -95,7 +95,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
 
                 <motion.h1
                   layoutId="hero-headline"
-                  transition={{ type: 'spring', stiffness: 150, damping: 24, mass: 0.9 }}
+                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-5 text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.1rem] lg:leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.4)]"
                 >
                   Run Your Entire Gym From{' '}
@@ -103,9 +103,9 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                 </motion.h1>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
+                  transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E1E8E4] sm:text-lg">
                     Replace paper registers and messy Excel sheets. Manage members, fees, attendance,
@@ -143,7 +143,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
               <motion.div
                 initial={{ opacity: 0, x: 24, scale: 0.98 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ duration: 0.55, delay: 0.25, ease: 'easeOut' }}
+                transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="min-w-0 lg:col-span-7 relative"
               >
                 <InteractiveHeroDashboard />

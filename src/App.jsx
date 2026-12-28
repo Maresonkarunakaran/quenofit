@@ -38,10 +38,12 @@ export default function App() {
   const [isHeroSettled, setIsHeroSettled] = useState(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) !== '/' : false
   );
+  const [isTransitionLocked, setIsTransitionLocked] = useState(false);
 
   useEffect(() => {
     if (currentPath !== '/') {
       setIsHeroSettled(true);
+      setIsTransitionLocked(false);
       return;
     }
 
@@ -54,10 +56,15 @@ export default function App() {
     let touchStartX = 0;
     let touchStartY = 0;
 
+    const triggerHeroTransition = () => {
+      setIsTransitionLocked(true);
+      setIsHeroSettled(true);
+    };
+
     const handleWheel = (e) => {
       if (e.deltaY > 0 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
-        setIsHeroSettled(true);
+        triggerHeroTransition();
       }
     };
 
@@ -74,7 +81,7 @@ export default function App() {
         const dx = Math.abs(touchStartX - e.touches[0].clientX);
         if (dy > 16 && dy > dx) {
           e.preventDefault();
-          setIsHeroSettled(true);
+          triggerHeroTransition();
         }
       }
     };
@@ -82,7 +89,7 @@ export default function App() {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault();
-        setIsHeroSettled(true);
+        triggerHeroTransition();
       }
     };
 
@@ -99,6 +106,30 @@ export default function App() {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [currentPath, isHeroSettled]);
+
+  // Hold scroll briefly after Stage 1 -> Stage 2 starts so trackpad momentum
+  // does not skip past the Hero section while it smoothly reveals.
+  useEffect(() => {
+    if (!isTransitionLocked) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+
+    const preventWheel = (e) => e.preventDefault();
+    window.addEventListener('wheel', preventWheel, { passive: false });
+
+    const unlockTimer = setTimeout(() => {
+      document.body.style.overflow = prevOverflow;
+      setIsTransitionLocked(false);
+    }, 950);
+
+    return () => {
+      clearTimeout(unlockTimer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('wheel', preventWheel);
+    };
+  }, [isTransitionLocked]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -210,7 +241,9 @@ export default function App() {
         showNavbar={currentPath !== '/' || isHeroSettled}
       />
 
-      <main className="flex-1">{renderPageContent()}</main>
+      <main className={`flex-1 ${currentPath !== '/' ? 'pt-20 lg:pt-24' : ''}`}>
+        {renderPageContent()}
+      </main>
 
       <FinalCtaFooter preselectedPlan={preselectedPlan} onNavigate={navigate} />
 
