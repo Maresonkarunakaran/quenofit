@@ -218,6 +218,10 @@ export default function App() {
               onBookDemo={() => scrollToDemo()}
               onSeeHowItWorks={() => navigate('/how-it-works')}
               isHeroSettled={isHeroSettled}
+              onEnterHero={() => {
+                setIsTransitionLocked(true);
+                setIsHeroSettled(true);
+              }}
             />
             <Reveal>
               <OneScreenShowcase

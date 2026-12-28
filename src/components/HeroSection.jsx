@@ -1,9 +1,14 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import { QuenofitAnimatedMark } from './ui/quenofit-logo';
 import InteractiveHeroDashboard from './InteractiveHeroDashboard';
 
-export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled = false }) {
+export default function HeroSection({
+  onBookDemo,
+  onSeeHowItWorks,
+  isHeroSettled = false,
+  onEnterHero,
+}) {
   const handleHowItWorks = () => {
     if (onSeeHowItWorks) {
       onSeeHowItWorks();
@@ -75,6 +80,34 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
                 Run Your Entire Gym From{' '}
                 <span className="text-[#A6FF00]">One Simple Screen.</span>
               </motion.h1>
+
+              {/* Animated Scroll Cue at Bottom of Intro */}
+              <motion.button
+                type="button"
+                onClick={onEnterHero}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' }}
+                aria-label="Scroll down to explore QUENOFIT"
+                className="mt-14 inline-flex flex-col items-center gap-2.5 text-[#D4FF80] transition-colors hover:text-[#A6FF00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6FF00]"
+              >
+                <span className="rounded-full border border-[#A6FF00]/35 bg-[#0B1F17]/75 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur-md">
+                  Scroll to explore
+                </span>
+                <div className="flex h-9 w-6 items-start justify-center rounded-full border-2 border-[#A6FF00]/70 p-1">
+                  <motion.span
+                    animate={{ y: [0, 12, 0], opacity: [1, 0.35, 1] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="h-2 w-1.5 rounded-full bg-[#A6FF00]"
+                  />
+                </div>
+                <motion.div
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <ChevronDown className="h-5 w-5 text-[#A6FF00]" />
+                </motion.div>
+              </motion.button>
             </div>
           ) : (
             /* Stage 2: Headline settles on the Left, Usable Interactive Dashboard fades in slowly on the Right */
