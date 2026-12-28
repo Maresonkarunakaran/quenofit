@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { QuenofitAnimatedMark } from './ui/quenofit-logo';
@@ -53,6 +53,16 @@ export default function Navbar({
   showNavbar = true,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isJoined, setIsJoined] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsJoined(window.scrollY > 48);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   if (!showNavbar) {
     return null;
@@ -72,20 +82,30 @@ export default function Navbar({
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 py-3 sm:px-6 lg:px-10 lg:py-4"
       >
-        {/* Desktop 3-Pill Floating Navbar (GymForce-inspired) */}
-        <div className="mx-auto hidden max-w-7xl lg:flex items-center justify-between gap-3">
+        {/* Desktop 3-Pill Floating Navbar (Separates at top, Joins together on scroll down) */}
+        <div
+          className={`mx-auto hidden max-w-7xl lg:flex items-center ${
+            isJoined ? 'justify-center gap-2' : 'justify-between gap-3'
+          }`}
+        >
           {/* Left Floating Logo Pill */}
-          <div className="pointer-events-auto flex h-[52px] items-center rounded-[20px] bg-white px-4 shadow-[0_8px_20px_rgba(11,31,23,0.08)] border border-[#E1E8E4]/70">
+          <motion.div
+            layout
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex h-[52px] items-center rounded-[20px] bg-white px-4 shadow-[0_8px_20px_rgba(11,31,23,0.08)] border border-[#E1E8E4]/70"
+          >
             <motion.div
               layoutId="quenofit-brand"
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             >
               <QuenofitLogo onNavigate={onNavigate} />
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Center Floating Navigation Pill */}
-          <nav
+          <motion.nav
+            layout
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Primary"
             className="pointer-events-auto flex h-[52px] items-center gap-0.5 rounded-[20px] bg-white p-[5px] shadow-[0_8px_20px_rgba(11,31,23,0.08)] border border-[#E1E8E4]/70"
           >
@@ -107,10 +127,14 @@ export default function Navbar({
                 </a>
               );
             })}
-          </nav>
+          </motion.nav>
 
           {/* Right Floating Actions */}
-          <div className="pointer-events-auto flex items-center gap-2.5">
+          <motion.div
+            layout
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex items-center gap-2"
+          >
             <button
               type="button"
               onClick={onLoginClick}
@@ -126,7 +150,7 @@ export default function Navbar({
               <span>Book Free Demo</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
-          </div>
+          </motion.div>
         </div>
 
         {/* Mobile Single Translucent Pill Bar */}

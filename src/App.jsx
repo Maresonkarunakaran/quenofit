@@ -107,27 +107,38 @@ export default function App() {
     };
   }, [currentPath, isHeroSettled]);
 
-  // Hold scroll briefly after Stage 1 -> Stage 2 starts so trackpad momentum
-  // does not skip past the Hero section while it smoothly reveals.
+  // Hold scroll briefly after Stage 1 -> Stage 2 starts so hard trackpad/mouse
+  // momentum does not skip past or shake the Hero section while it smoothly reveals.
   useEffect(() => {
     if (!isTransitionLocked) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.scrollTo(0, 0);
 
-    const preventWheel = (e) => e.preventDefault();
-    window.addEventListener('wheel', preventWheel, { passive: false });
+    const preventDefault = (e) => {
+      e.preventDefault();
+    };
+    const preventScrollKeys = (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('wheel', preventDefault, { passive: false });
+    window.addEventListener('touchmove', preventDefault, { passive: false });
+    window.addEventListener('keydown', preventScrollKeys);
 
     const unlockTimer = setTimeout(() => {
       document.body.style.overflow = prevOverflow;
       setIsTransitionLocked(false);
-    }, 950);
+    }, 1000);
 
     return () => {
       clearTimeout(unlockTimer);
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('wheel', preventWheel);
+      window.removeEventListener('wheel', preventDefault);
+      window.removeEventListener('touchmove', preventDefault);
+      window.removeEventListener('keydown', preventScrollKeys);
     };
   }, [isTransitionLocked]);
 

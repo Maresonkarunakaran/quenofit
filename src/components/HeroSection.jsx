@@ -16,7 +16,7 @@ export default function HeroSection({ onBookDemo, onSeeHowItWorks, isHeroSettled
   return (
     <section className="bg-[#F4F7F5]">
       <div
-        className={`relative overflow-hidden bg-[#0B1F17] shadow-[0_16px_48px_rgba(11,31,23,0.28)] transition-all duration-500 ${
+        className={`relative overflow-hidden bg-[#0B1F17] shadow-[0_16px_48px_rgba(11,31,23,0.28)] ${
           isHeroSettled
             ? 'rounded-b-[2rem] sm:rounded-b-[3rem] border-b border-[#14532D]'
             : 'min-h-screen min-h-[100dvh]'
