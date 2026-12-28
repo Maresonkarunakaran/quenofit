@@ -49,7 +49,6 @@ export default function Navbar({
   currentPath,
   onNavigate,
   onBookDemo,
-  onLoginClick,
   showNavbar = true,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -129,19 +128,12 @@ export default function Navbar({
             })}
           </motion.nav>
 
-          {/* Right Floating Actions */}
+          {/* Right Floating Action */}
           <motion.div
             layout
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto flex items-center gap-2"
+            className="pointer-events-auto flex items-center"
           >
-            <button
-              type="button"
-              onClick={onLoginClick}
-              className="inline-flex h-[52px] items-center whitespace-nowrap rounded-[16px] border border-[#E1E8E4]/80 bg-white px-4 text-[14px] font-semibold text-[#0B1F17] shadow-[0_8px_20px_rgba(11,31,23,0.06)] transition-colors hover:bg-[#F4F7F5]"
-            >
-              Login
-            </button>
             <button
               type="button"
               onClick={onBookDemo}
@@ -211,26 +203,16 @@ export default function Navbar({
                 })}
               </nav>
 
-              <div className="mt-3 grid grid-cols-2 gap-2.5 pt-3 border-t border-[#E1E8E4]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onLoginClick();
-                  }}
-                  className="flex h-12 items-center justify-center rounded-[14px] border border-[#E1E8E4] bg-[#F4F7F5] text-sm font-bold text-[#0B1F17]"
-                >
-                  Login
-                </button>
+              <div className="mt-3 pt-3 border-t border-[#E1E8E4]">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onBookDemo();
                   }}
-                  className="flex h-12 items-center justify-center gap-1.5 rounded-[14px] bg-[#A6FF00] text-sm font-extrabold text-[#0B1F17] shadow-sm"
+                  className="flex h-12 w-full items-center justify-center gap-1.5 rounded-[14px] bg-[#A6FF00] text-sm font-extrabold text-[#0B1F17] shadow-sm"
                 >
-                  <span>Book Demo</span>
+                  <span>Book Free Demo</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
